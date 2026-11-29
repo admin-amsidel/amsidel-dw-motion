@@ -66,15 +66,23 @@ enquiries in ten minutes (`src/app/shared/enquiry.ts`).
 
 ## Product catalogue
 
-The products come from the catalogue in `../CATALOGUE/complete-catalogue` (9 ranges, 449 products, 33 colour,
-profile and glass reference sheets). To update the website after the catalogue changes:
+The products come from the catalogue in `D:/02-Personal/Amsidel/amsidel-Brochere/new-combined/complete-catalogue`.
+It currently has 7 ranges (uPVC, aluminium, WPC, steel doors & windows, membrane, skin and FRP), 303 products on
+the website (ABS and steel utility doors are left out) and 6 reference sheets. Every catalogue change is listed in
+`CATALOGUE-CHANGES.md` in that catalogue folder.
+
+**After catalogue changes, use the sync script.** It deletes the images of removed items, adds new ones, updates
+replaced photos, keeps all other website images (including the website's own cleaned images) and rewrites the data:
 
 ```bash
 pip install pillow
-# product images -> public/images/catalogue, range banners -> public/images/banners,
-# data -> src/app/data/catalogue.generated.ts
-python tools/import_catalogue.py "../CATALOGUE/complete-catalogue"
+python tools/sync_catalogue.py "D:/02-Personal/Amsidel/amsidel-Brochere/new-combined/complete-catalogue" --dry-run   # preview
+python tools/sync_catalogue.py "D:/02-Personal/Amsidel/amsidel-Brochere/new-combined/complete-catalogue"
 ```
+It writes a report of what changed to `tools/last_sync.json`.
+
+`tools/import_catalogue.py` is the full re-import: it wipes `public/images/catalogue` and regenerates every image
+from the catalogue, so it would overwrite the website's cleaned images. Only use it to rebuild from scratch.
 
 The supplier's own codes and brochure pages are never copied to the website; customers only see the Amsidel code
 (e.g. `ST-027`).

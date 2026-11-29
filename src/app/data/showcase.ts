@@ -79,7 +79,6 @@ export const SHOWCASE: ShowcaseRange[] = [
     partner: win('steel-window', 'Steel Window', 1.177, [0.05, 0.07, 0.95, 0.93]),
   },
   { slug: 'membrane', colour: '#d8c3a5', lead: door('membrane', 'Arch Panel Door', 1.911, [0.08, 0.05, 0.92, 0.995], 'right') },
-  { slug: 'laminated', colour: '#aebda9', lead: door('laminated', 'Grooved Laminate Door', 1.929, [0.09, 0.05, 0.9, 0.995], 'right') },
   {
     slug: 'skin', colour: '#c9ae90',
     lead: door('skin', 'Oak Skin Door', 2.093, [0.1, 0.05, 0.9, 0.995]),
@@ -90,7 +89,6 @@ export const SHOWCASE: ShowcaseRange[] = [
     lead: door('frp', 'Wave FRP Door', 2.064, [0.09, 0.05, 0.89, 0.995]),
     partner: win('frp-window', 'Frosted Window', 1.0, [0.05, 0.05, 0.95, 0.95]),
   },
-  { slug: 'designer', colour: '#b08566', lead: door('designer', 'Chevron Designer Door', 1.911, [0.09, 0.05, 0.91, 0.995], 'right') },
 ];
 
 /** A showcase range joined with its catalogue range. */

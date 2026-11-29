@@ -49,12 +49,10 @@ const CATEGORY_WORDS: Record<string, string[]> = {
   upvc: ['pvc', 'u-pvc', 'ventilator', 'ventilators', 'louver', 'louvre'],
   aluminium: ['aluminum', 'alu', 'facade', 'curtain wall', 'partition', 'partitions', 'wardrobe', 'wardrobes'],
   wpc: ['wood plastic', 'wpc frame', 'wpc frames'],
-  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk'],
+  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk', 'steel window', 'steel windows', 'grill window', 'safety bars'],
   membrane: ['pvc membrane', 'membrane door', 'carved door'],
-  laminated: ['laminate', 'laminates', 'inlay', 'steel rod'],
-  skin: ['veneer', 'melamine', 'moulded', 'molded', 'hdf', 'panel door', 'panel doors'],
+  skin: ['moulded', 'molded', 'hdf', 'panel door', 'panel doors', 'primed door'],
   frp: ['fibre', 'fiber', 'fibre door', 'fiber door', 'fibreglass', 'fiberglass'],
-  designer: ['mahogany', 'wood door', 'wooden', 'wooden door', 'solid wood', 'teak', 'primer door', 'painted door'],
 };
 
 /** Designs listed as quick replies at a time; the rest are a link away. */

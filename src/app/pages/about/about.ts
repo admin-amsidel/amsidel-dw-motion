@@ -33,7 +33,7 @@ import { SITE } from '../../data/site.config';
           </p>
           <p>
             We bring uPVC, aluminium and WPC systems together with steel entrance doors and a complete range of
-            membrane, laminated, skin, FRP, designer and solid-wood doors. One survey, one quotation, one installation
+            membrane, skin and FRP doors, plus steel windows. One survey, one quotation, one installation
             team, and one number to call afterwards.
           </p>
         </div>

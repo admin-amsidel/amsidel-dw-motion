@@ -41,7 +41,7 @@ export const AMI = {
     "Hmm, that number doesn't look right. Please enter a 10-digit mobile number, or include the country code for numbers outside India (e.g. +971 50 123 4567).",
   phoneThanks: 'Thank you! Got your number.',
   welcome: (name: string) =>
-    `${name}, welcome to Amsidel Doors & Windows. We supply and install made-to-measure uPVC, aluminium and WPC doors and windows, steel entrance doors, and membrane, laminated, skin, FRP, designer and mahogany doors: nine ranges and over 440 designs.`,
+    `${name}, welcome to Amsidel Doors & Windows. We supply and install made-to-measure uPVC, aluminium and WPC doors and windows, steel entrance doors and steel windows, and membrane, skin and FRP doors: seven ranges and over 300 designs.`,
   askType: 'Which product range are you looking for? You can also type a product code, or describe what you need (e.g. "sliding window" or "glass door").',
   askSection: 'Which kind are you after? Pick a section:',
   askDesign: 'Pick a design below, or type its product code (for example ST-027).',
@@ -91,7 +91,7 @@ export const AMI = {
     {
       q: 'Which main door is the most secure?',
       keywords: ['secure', 'security', 'theft', 'burglar', 'main door', 'front door', 'entrance'],
-      a: 'Our galvanised steel doors are the strongest option for main entrances: over 100 designs with real-wood-look finishes, in single, side-panel, mother-son and double formats, with multi-point and digital lock options. Solid mahogany designer doors are a classic alternative.',
+      a: 'Our galvanised steel doors are the strongest option for main entrances: over 100 designs with real-wood-look finishes, in single, side-panel, mother-son and double formats, with multi-point and digital lock options.',
     },
     {
       q: 'What sizes do steel doors come in?',
@@ -101,12 +101,12 @@ export const AMI = {
     {
       q: 'Which colours and finishes are available?',
       keywords: ['colour', 'colours', 'color', 'colors', 'shade', 'shades', 'finish', 'finishes', 'wood grain', 'woodgrain'],
-      a: 'uPVC comes in white plus 8 foil colours; aluminium in anodised, powder-coated and wood-grain finishes; membrane doors in 5 standard shades; laminated doors in 12 pre-laminated shades; skin doors primed, in teak veneer or melamine. The colour cards are on each range page.',
+      a: 'uPVC comes in white plus 8 foil colours; aluminium in anodised, powder-coated and wood-grain finishes; steel windows in charcoal grey or wood finish; skin doors come pre-primed and ready to paint; FRP doors in plain and leather shades. The colour cards are on each range page.',
     },
     {
       q: 'Do you have doors with glass?',
       keywords: ['glass door', 'glass doors', 'with glass', 'glass panel', 'glass insert', 'printed glass'],
-      a: 'Yes. Membrane, skin and FRP ranges all have glass-insert doors, laminated doors come with steel-rod and glass inlays, and aluminium and uPVC sliding and slide & fold doors are fully glazed.',
+      a: 'Yes. The FRP range has glass-insert doors, and aluminium and uPVC sliding and slide & fold doors are fully glazed.',
     },
     {
       q: 'What are your working hours?',

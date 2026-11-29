@@ -13,7 +13,7 @@ export const GENERATED_CATEGORIES: CatalogueCategory[] = [
     "short": "uPVC",
     "group": "doors-windows",
     "tagline": "Quiet, sealed and low-maintenance",
-    "description": "Multi-chamber, lead-free uPVC profiles with galvanised steel reinforcement and EPDM gaskets keep out dust, rain and street noise. They never need painting and stay true to shape through tropical heat and monsoon. The range also includes ABS and steel utility doors.",
+    "description": "Multi-chamber, lead-free uPVC profiles with galvanised steel reinforcement and EPDM gaskets keep out dust, rain and street noise. They never need painting and stay true to shape through tropical heat and monsoon. Available as sliding, casement, tilt & turn and slide & fold systems.",
     "features": [
       "Lead-free, UV-stabilised profiles",
       "Sliding, casement, tilt & turn, slide & fold",
@@ -6219,50 +6219,6 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
 ];
 
 export const GENERATED_REFERENCES: CatalogueItem[] = [
- {
-  "slug": "up-prof-c",
-  "code": "UP-PROF-C",
-  "name": "Casement series profiles",
-  "category": "upvc",
-  "sub": "Profile systems",
-  "image": "images/catalogue/upvc/up-prof-c.webp",
-  "thumb": "images/catalogue/upvc/up-prof-c-sm.webp",
-  "w": 2400,
-  "h": 1460
- },
- {
-  "slug": "up-prof-s",
-  "code": "UP-PROF-S",
-  "name": "Sliding series profiles",
-  "category": "upvc",
-  "sub": "Profile systems",
-  "image": "images/catalogue/upvc/up-prof-s.webp",
-  "thumb": "images/catalogue/upvc/up-prof-s-sm.webp",
-  "w": 2400,
-  "h": 1460
- },
- {
-  "slug": "up-prof-a",
-  "code": "UP-PROF-A",
-  "name": "Accessories profiles",
-  "category": "upvc",
-  "sub": "Profile systems",
-  "image": "images/catalogue/upvc/up-prof-a.webp",
-  "thumb": "images/catalogue/upvc/up-prof-a-sm.webp",
-  "w": 2400,
-  "h": 1460
- },
- {
-  "slug": "up-prof-sm",
-  "code": "UP-PROF-SM",
-  "name": "Smart casement & sliding series",
-  "category": "upvc",
-  "sub": "Profile systems",
-  "image": "images/catalogue/upvc/up-prof-sm.webp",
-  "thumb": "images/catalogue/upvc/up-prof-sm-sm.webp",
-  "w": 2400,
-  "h": 1460
- },
  {
   "slug": "al-colours",
   "code": "AL-COLOURS",

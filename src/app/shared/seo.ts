@@ -158,7 +158,7 @@ export function storeLd(): object {
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: SITE.openingHours.days, opens: SITE.openingHours.opens, closes: SITE.openingHours.closes },
     ],
-    areaServed: SITE.serviceAreas.map((name) => ({ '@type': 'City', name })),
+    areaServed: { '@type': 'State', name: SITE.serviceRegion },
     parentOrganization: { '@id': ID.org },
     sameAs: [s.map, ...Object.values(SITE.social).filter(Boolean)],
   };

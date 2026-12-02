@@ -42,14 +42,13 @@ export const AMI = {
   phoneThanks: 'Thank you! Got your number.',
   welcome: (name: string) =>
     `${name}, welcome to Amsidel Doors & Windows. We supply and install made-to-measure uPVC, aluminium and WPC doors and windows, steel entrance doors and steel windows, and membrane, skin and FRP doors: seven ranges and over 300 designs.`,
-  askType: 'Which product range are you looking for? You can also type a product code, or describe what you need (e.g. "sliding window" or "glass door").',
+  askType: 'Which product range are you looking for? You can also describe what you need (e.g. "sliding window" or "glass door").',
   askSection: 'Which kind are you after? Pick a section:',
-  askDesign: 'Pick a design below, or type its product code (for example ST-027).',
-  askCode: 'Sure, type the product code. You will find it under each design on our website (for example UP-101, WP-108 or ST-027).',
+  askDesign: 'Pick a design below, or describe what you are looking for.',
   codeNotFound: (code: string) =>
-    `I couldn't find "${code}". Our codes look like UP-101, WP-108 or ST-027. Please check the code, or pick a range instead.`,
+    `I couldn't find "${code}". Please pick a range below, or describe the design you are looking for.`,
   searchFound: (n: number, q: string) => (n === 1 ? `I found one design for "${q}":` : `I found ${n} designs for "${q}". Here are the closest:`),
-  noCatalogue: 'Every design is on our website with its product code, photos and details. Browse them all here:',
+  noCatalogue: 'Every design is on our website with photos and details. Browse them all here:',
   askSupport: 'Do you have any question you would like our support team to check for you?',
   askQuery: 'Of course! Type your question below. Sizes, number of doors/windows, pricing, installation, anything at all.',
   confirmQuery: 'Thanks! This is what I will share with our support team:',

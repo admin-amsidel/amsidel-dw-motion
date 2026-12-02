@@ -33,13 +33,11 @@ export const EXTRA_PRODUCTS: CatalogueItem[] = [
   upvc('UP-201', '2-Track Sliding Window', WIN, 438, 358, [['Type', '2 track, 2 panels'], white]),
   upvc('UP-202', '3-Track Sliding Window', WIN, 490, 358, [['Type', '3 track, 3 panels'], white]),
   upvc('UP-203', '4-Track Sliding Window', WIN, 558, 358, [['Type', '4 track, 4 panels'], white]),
-  upvc('UP-204', 'Sliding Window with Grill', WIN, 457, 359, [['Type', '2 panels with safety grill'], white]),
   upvc('UP-205', 'Sliding Window with Mosquito Mesh', WIN, 476, 367, [['Type', '2 panels with a sliding mosquito-mesh shutter'], white]),
   upvc('UP-206', 'Sliding Window with Top Fixed', WIN, 511, 375, [['Type', '3 sliding panels below a fixed top light'], white]),
   upvc('UP-301', '2-Panel Sliding Door', DOOR, 386, 380, [['Type', '2 panels'], white]),
   upvc('UP-302', '3-Panel Sliding Door', DOOR, 471, 380, [['Type', '3 panels'], white]),
   upvc('UP-303', '4-Panel Sliding Door', DOOR, 520, 380, [['Type', '4 panels'], white]),
-  upvc('UP-304', 'Sliding Door with Grill', DOOR, 406, 383, [['Type', '2 panels with safety grill'], white]),
   upvc('UP-305', 'Sliding Door with Mosquito Mesh', DOOR, 448, 383, [['Type', '2 panels with a sliding mosquito-mesh shutter'], white]),
   upvc('UP-306', 'Sliding Door with Top Fixed', DOOR, 484, 394, [['Type', '3 sliding panels below a fixed top light'], white]),
 ];

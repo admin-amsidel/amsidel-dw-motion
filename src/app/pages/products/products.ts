@@ -12,7 +12,7 @@ const PAGE = 36;
 
 const INDEX = PRODUCTS.map((p) => ({ p, text: searchText(p) }));
 
-/** All products: filter by range (`?type=`), section (`?sub=`) and a search box (`?q=`, code or name). */
+/** All products: filter by range (`?type=`), section (`?sub=`) and a search box (`?q=`, by name or details). */
 @Component({
   selector: 'app-products',
   imports: [RouterLink, ProductCard],
@@ -55,7 +55,7 @@ const INDEX = PRODUCTS.map((p) => ({ p, text: searchText(p) }));
               type="search"
               [value]="query()"
               (input)="setQuery($any($event.target).value)"
-              placeholder="Search by code or name, e.g. ST-027, sliding, glass door"
+              placeholder="Search designs, e.g. sliding, glass door, louver"
               aria-label="Search products"
             />
             @if (query()) {

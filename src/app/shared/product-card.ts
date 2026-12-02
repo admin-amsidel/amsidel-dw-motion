@@ -16,7 +16,7 @@ import { categoryBySlug, Product } from '../data/products';
         <span class="card__view">View details</span>
       </span>
       <span class="card__body">
-        <span class="card__cat">{{ product().code }} · {{ category()?.short }}</span>
+        <span class="card__cat">{{ category()?.short }}</span>
         <span class="card__name">{{ product().name }}</span>
         @if (summary(); as s) { <span class="card__meta">{{ s }}</span> }
       </span>

@@ -67,13 +67,13 @@ enquiries in ten minutes (`src/app/shared/enquiry.ts`).
 ## Product catalogue
 
 The products come from the catalogue in `D:/02-Personal/Amsidel/amsidel-Brochere/new-combined/complete-catalogue`.
-It currently has 7 ranges (uPVC, aluminium, WPC, steel doors & windows, membrane, skin and FRP), 317 products on
-the website (ABS and steel utility doors are left out) and 6 reference sheets. Every catalogue change is listed in
+It currently has 7 ranges (uPVC, aluminium, WPC, steel doors & windows, membrane, skin and FRP), 311 products on
+the website (ABS and steel utility doors are left out) and 1 reference sheet (the FRP spec sheet). Every catalogue change is listed in
 `CATALOGUE-CHANGES.md` in that catalogue folder.
 
 **Website-only products** (not in the brochure catalogue) are in `src/app/data/catalogue.extra.ts`, with their images
-in `public/images/catalogue-extra/`. The sync script never touches them. Today: 12 uPVC sliding windows and doors,
-white series (UP-201 to UP-206, UP-301 to UP-306), 329 products in all.
+in `public/images/catalogue-extra/`. The sync script never touches them. Today: 10 uPVC sliding windows and doors,
+white series (UP-201–203, UP-205–206, UP-301–303, UP-305–306), 321 products in all.
 
 **After catalogue changes, use the sync script.** It deletes the images of removed items, adds new ones, updates
 replaced photos, keeps all other website images (including the website's own cleaned images) and rewrites the data:
@@ -85,6 +85,10 @@ python tools/sync_catalogue.py "D:/02-Personal/Amsidel/amsidel-Brochere/new-comb
 ```
 It writes a report of what changed to `tools/last_sync.json`.
 
+Corrections the website needs before the catalogue data has them (renames, removals, range texts) are rules at the top
+of `tools/sync_catalogue.py` (`REMOVED_CODES`, `NEW_NAMES`, `NEW_INTROS`, and "Louvre" -> "Louver"), so every sync
+applies them. Current set: `WEBSITE-CORRECTIONS.md` (catalogue revision 9).
+
 Every product image comes in three sizes: `<code>.webp` (product page), `<code>-sm.webp` (about 600 px, grids) and
 `<code>-xs.webp` (160 px, for menus, the home page's model lists and the chat). Both scripts make the `-xs` copies
 through `tools/make_icons.py`; after adding website-only images by hand, run `python tools/make_icons.py`.
@@ -92,8 +96,9 @@ through `tools/make_icons.py`; after adding website-only images by hand, run `py
 `tools/import_catalogue.py` is the full re-import: it wipes `public/images/catalogue` and regenerates every image
 from the catalogue, so it would overwrite the website's cleaned images. Only use it to rebuild from scratch.
 
-The supplier's own codes and brochure pages are never copied to the website; customers only see the Amsidel code
-(e.g. `ST-027`).
+The supplier's own codes and brochure pages are never copied to the website. Product codes (e.g. `ST-027`) are not
+shown either: customers see names only. The code stays in the page address (`/product/st-027`) and in the enquiry
+emails to the team, so you know exactly which design was asked about.
 
 ## Where to change things
 

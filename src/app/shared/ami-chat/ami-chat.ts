@@ -7,7 +7,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AMI, AmiFaq } from '../../data/ami';
 import { DEFAULT_DIAL, DIAL_CODES, isValidPhone } from '../../data/dial-codes';
-import { CATEGORIES, Category, CODE_PREFIX, Product, PRODUCTS, productByCode, productsIn, searchText, Section, sectionsIn } from '../../data/products';
+import { CATEGORIES, Category, CODE_PREFIX, Product, PRODUCTS, productByCode, productsIn, searchText, Section, sectionsIn, uniqueName } from '../../data/products';
 import { SITE, telHref, whatsappHref } from '../../data/site.config';
 import { sendEnquiry } from '../enquiry';
 import { formatPhone } from '../phone-field';
@@ -49,7 +49,7 @@ const CATEGORY_WORDS: Record<string, string[]> = {
   upvc: ['pvc', 'u-pvc', 'ventilator', 'ventilators', 'mosquito mesh', 'mesh', 'top fixed'],
   aluminium: ['aluminum', 'alu', 'facade', 'curtain wall', 'partition', 'partitions', 'wardrobe', 'wardrobes'],
   wpc: ['wood plastic', 'wpc frame', 'wpc frames', 'louver', 'louvre', 'louvers', 'louvres'],
-  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk', 'steel window', 'steel windows', 'grill window', 'safety bars', 'imported'],
+  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk', 'steel window', 'steel windows', 'grill window', 'safety bars'],
   membrane: ['pvc membrane', 'membrane door', 'carved door'],
   skin: ['moulded', 'molded', 'hdf', 'panel door', 'panel doors', 'primed door'],
   frp: ['fibre', 'fiber', 'fibre door', 'fiber door', 'fibreglass', 'fiberglass'],
@@ -220,7 +220,7 @@ export class AmiChat implements OnDestroy {
       case 'query':
         return 'Type your question…';
       default:
-        return 'Type a product code or a question…';
+        return 'Type a question, or what you need…';
     }
   }
 
@@ -370,7 +370,6 @@ export class AmiChat implements OnDestroy {
       this.supportChoice(),
       ...this.offersChoice(),
       ...CATEGORIES.map((c) => ({ label: c.name, run: () => this.showCategory(c) })),
-      { label: 'I have a product code', run: () => this.askCode() },
       { label: 'Common questions', run: () => this.showFaqs() },
     ]);
   }
@@ -429,17 +428,11 @@ export class AmiChat implements OnDestroy {
     ]);
   }
 
-  private async askCode(): Promise<void> {
-    this.step.set('browse');
-    await this.say({ text: AMI.askCode });
-    this.choices.set([this.supportChoice(), { label: '← Product types', run: () => this.showTypes() }]);
-  }
-
   private async showProduct(p: Product): Promise<void> {
     this.lead.designs.add(`${p.code} ${p.name}`);
     this.lead.types.add(CATEGORIES.find((c) => c.slug === p.category)!.name);
     const facts = p.details.map(([k, v]) => `${k}: ${v}`).join('\n');
-    await this.say({ text: `Here is ${p.code}, ${p.name} (${p.sub}).${facts ? '\n' + facts : ''}\nTap it to see the full details.`, product: p });
+    await this.say({ text: `Here is ${p.name} (${p.sub}).${facts ? '\n' + facts : ''}\nTap it to see the full details.`, product: p });
     if (!this.supportAsked) {
       this.supportAsked = true;
       return this.askSupport();
@@ -470,7 +463,6 @@ export class AmiChat implements OnDestroy {
     this.choices.set([
       this.supportChoice(),
       { label: `More ${c.short} designs`, run: () => this.showCategory(c) },
-      { label: 'I have a product code', run: () => this.askCode() },
       { label: 'Product types', run: () => this.showTypes() },
     ]);
   }
@@ -482,7 +474,6 @@ export class AmiChat implements OnDestroy {
       this.supportChoice(),
       ...this.offersChoice(),
       { label: 'Product types', run: () => this.showTypes() },
-      { label: 'I have a product code', run: () => this.askCode() },
       { label: 'Common questions', run: () => this.showFaqs() },
     ]);
   }
@@ -521,7 +512,10 @@ export class AmiChat implements OnDestroy {
     ]);
   }
 
-  /** A typed message outside the name/phone/query steps: product code, FAQ, product type, or hand it to the team. */
+  /**
+   * A typed message outside the name/phone/query steps: product code (not shown on the site any more, but customers
+   * may have one from a brochure or quotation), FAQ, product type, or hand it to the team.
+   */
   private async onFreeText(text: string): Promise<void> {
     const lower = ` ${text.toLowerCase()} `;
 
@@ -645,9 +639,9 @@ export class AmiChat implements OnDestroy {
   }
 }
 
-/** Quick-reply label for a design: "ST-027 · Steel Door 24 SL/ML". */
+/** Quick-reply label for a design: its name, plus its size or section when another design has the same name. */
 function designLabel(p: Product): string {
-  return `${p.code} · ${p.name}`;
+  return uniqueName(p);
 }
 
 /**

@@ -82,7 +82,7 @@ export const GENERATED_CATEGORIES: CatalogueCategory[] = [
     "short": "Steel",
     "group": "doors-windows",
     "tagline": "Strength you can see and feel",
-    "description": "Galvanised steel entrance doors with real-wood-look finishes, in single, single-with-side-panel, mother-son and double formats, plus matching steel windows with safety bars in charcoal grey and wood finish. Classic door series use a 70 mm frame; premium series a 90 mm frame.",
+    "description": "Galvanised steel entrance doors with real-wood-look and modern finishes, in single, mother-son and double formats, and matching steel windows with safety grilles and louvers. Classic door series use a 70 mm frame; premium series a 90 mm frame.",
     "features": [
       "Galvanised, anti-corrosion steel",
       "UV-protected, termite, fire & water resistant",
@@ -97,7 +97,7 @@ export const GENERATED_CATEGORIES: CatalogueCategory[] = [
       "Window openings"
     ],
     "banner": "images/banners/steel.webp",
-    "thumb": "images/catalogue/steel/st-201-sm.webp"
+    "thumb": "images/catalogue/steel/st-001-sm.webp"
   },
   {
     "slug": "membrane",
@@ -536,18 +536,6 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
     "10 – 32 mm, toughened or laminated"
    ]
   ]
- },
- {
-  "slug": "al-202",
-  "code": "AL-202",
-  "name": "Sliding & Casement Windows with Safety Grill",
-  "category": "aluminium",
-  "sub": "Special systems & interiors",
-  "image": "images/catalogue/aluminium/al-202.webp",
-  "thumb": "images/catalogue/aluminium/al-202-sm.webp",
-  "w": 1254,
-  "h": 1254,
-  "details": []
  },
  {
   "slug": "al-203",
@@ -1152,7 +1140,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-217",
   "code": "WP-217",
-  "name": "3-Shutter Grid Window with Louvres",
+  "name": "3-Shutter Grid Window with Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-217.webp",
@@ -1173,7 +1161,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-218",
   "code": "WP-218",
-  "name": "3-Shutter Window with Louvres",
+  "name": "3-Shutter Window with Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-218.webp",
@@ -1194,7 +1182,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-219",
   "code": "WP-219",
-  "name": "3-Shutter Window with Centre Light & Louvres",
+  "name": "3-Shutter Window with Centre Light & Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-219.webp",
@@ -1215,7 +1203,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-220",
   "code": "WP-220",
-  "name": "2-Shutter Grid Window with Louvres",
+  "name": "2-Shutter Grid Window with Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-220.webp",
@@ -1236,7 +1224,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-221",
   "code": "WP-221",
-  "name": "3-Shutter Window with Top Grille & Louvres",
+  "name": "3-Shutter Window with Top Grille & Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-221.webp",
@@ -1257,7 +1245,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-222",
   "code": "WP-222",
-  "name": "3-Shutter Compact Window with Top Grille & Louvres",
+  "name": "3-Shutter Compact Window with Top Grille & Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-222.webp",
@@ -1278,7 +1266,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-223",
   "code": "WP-223",
-  "name": "3-Shutter Compact Grid Window with Louvres",
+  "name": "3-Shutter Compact Grid Window with Louvers",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-223.webp",
@@ -1299,7 +1287,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-224",
   "code": "WP-224",
-  "name": "3-Shutter Window with Centre Light & Louvres · Compact",
+  "name": "3-Shutter Window with Centre Light & Louvers · Compact",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-224.webp",
@@ -1383,7 +1371,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-228",
   "code": "WP-228",
-  "name": "Casement Ventilator with Louvres",
+  "name": "2 Shutter Ventilator",
   "category": "wpc",
   "sub": "WPC windows · wood finish",
   "image": "images/catalogue/wpc/wp-228.webp",
@@ -1425,9 +1413,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-201",
   "code": "WP-201",
-  "name": "2-Shutter Louvre Window",
+  "name": "2-Shutter Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-201.webp",
   "thumb": "images/catalogue/wpc/wp-201-sm.webp",
   "w": 1062,
@@ -1442,9 +1430,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-202",
   "code": "WP-202",
-  "name": "Bay Louvre Window",
+  "name": "Bay Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-202.webp",
   "thumb": "images/catalogue/wpc/wp-202-sm.webp",
   "w": 1199,
@@ -1459,9 +1447,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-203",
   "code": "WP-203",
-  "name": "Louvre Window with Top Shutters",
+  "name": "Window with Top Shutters",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-203.webp",
   "thumb": "images/catalogue/wpc/wp-203-sm.webp",
   "w": 1024,
@@ -1476,9 +1464,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-204",
   "code": "WP-204",
-  "name": "3-Shutter Wide Louvre Window",
+  "name": "3-Shutter Wide Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-204.webp",
   "thumb": "images/catalogue/wpc/wp-204-sm.webp",
   "w": 1672,
@@ -1493,9 +1481,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-205",
   "code": "WP-205",
-  "name": "Single Louvre Window",
+  "name": "Single Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-205.webp",
   "thumb": "images/catalogue/wpc/wp-205-sm.webp",
   "w": 808,
@@ -1510,9 +1498,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-206",
   "code": "WP-206",
-  "name": "3-Shutter Louvre Window",
+  "name": "3-Shutter Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-206.webp",
   "thumb": "images/catalogue/wpc/wp-206-sm.webp",
   "w": 1254,
@@ -1527,9 +1515,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-207",
   "code": "WP-207",
-  "name": "2-Shutter Wide Louvre Window",
+  "name": "2-Shutter Wide Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-207.webp",
   "thumb": "images/catalogue/wpc/wp-207-sm.webp",
   "w": 1402,
@@ -1544,9 +1532,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-208",
   "code": "WP-208",
-  "name": "Louvre Window with Centre Top Light",
+  "name": "Window with Centre Top Light",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-208.webp",
   "thumb": "images/catalogue/wpc/wp-208-sm.webp",
   "w": 1370,
@@ -1561,9 +1549,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-209",
   "code": "WP-209",
-  "name": "4-Shutter Louvre Window",
+  "name": "4-Shutter Window",
   "category": "wpc",
-  "sub": "WPC louvre windows",
+  "sub": "WPC louver windows",
   "image": "images/catalogue/wpc/wp-209.webp",
   "thumb": "images/catalogue/wpc/wp-209-sm.webp",
   "w": 1036,
@@ -1635,111 +1623,6 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
    [
     "Density",
     "950 kg/m³"
-   ]
-  ]
- },
- {
-  "slug": "st-201",
-  "code": "ST-201",
-  "name": "Imported Steel Door 01",
-  "category": "steel",
-  "sub": "Imported steel doors",
-  "image": "images/catalogue/steel/st-201.webp",
-  "thumb": "images/catalogue/steel/st-201-sm.webp",
-  "w": 538,
-  "h": 1100,
-  "details": [
-   [
-    "Type",
-    "Imported designer steel door"
-   ],
-   [
-    "Features",
-    "High security · fire & weather resistant"
-   ]
-  ]
- },
- {
-  "slug": "st-202",
-  "code": "ST-202",
-  "name": "Imported Steel Door 02",
-  "category": "steel",
-  "sub": "Imported steel doors",
-  "image": "images/catalogue/steel/st-202.webp",
-  "thumb": "images/catalogue/steel/st-202-sm.webp",
-  "w": 523,
-  "h": 1100,
-  "details": [
-   [
-    "Type",
-    "Imported designer steel door"
-   ],
-   [
-    "Features",
-    "High security · fire & weather resistant"
-   ]
-  ]
- },
- {
-  "slug": "st-203",
-  "code": "ST-203",
-  "name": "Imported Steel Door 03",
-  "category": "steel",
-  "sub": "Imported steel doors",
-  "image": "images/catalogue/steel/st-203.webp",
-  "thumb": "images/catalogue/steel/st-203-sm.webp",
-  "w": 523,
-  "h": 1100,
-  "details": [
-   [
-    "Type",
-    "Imported designer steel door"
-   ],
-   [
-    "Features",
-    "High security · fire & weather resistant"
-   ]
-  ]
- },
- {
-  "slug": "st-204",
-  "code": "ST-204",
-  "name": "Imported Steel Door 04",
-  "category": "steel",
-  "sub": "Imported steel doors",
-  "image": "images/catalogue/steel/st-204.webp",
-  "thumb": "images/catalogue/steel/st-204-sm.webp",
-  "w": 519,
-  "h": 1100,
-  "details": [
-   [
-    "Type",
-    "Imported designer steel door"
-   ],
-   [
-    "Features",
-    "High security · fire & weather resistant"
-   ]
-  ]
- },
- {
-  "slug": "st-205",
-  "code": "ST-205",
-  "name": "Imported Steel Door 05",
-  "category": "steel",
-  "sub": "Imported steel doors",
-  "image": "images/catalogue/steel/st-205.webp",
-  "thumb": "images/catalogue/steel/st-205-sm.webp",
-  "w": 515,
-  "h": 1100,
-  "details": [
-   [
-    "Type",
-    "Imported designer steel door"
-   ],
-   [
-    "Features",
-    "High security · fire & weather resistant"
    ]
   ]
  },
@@ -6240,7 +6123,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w37",
   "code": "ST-W37",
-  "name": "3-Shutter Grid Window with Louvres",
+  "name": "3-Shutter Grid Window with Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w37.webp",
@@ -6261,7 +6144,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w38",
   "code": "ST-W38",
-  "name": "3-Shutter Window with Louvres",
+  "name": "3-Shutter Window with Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w38.webp",
@@ -6282,7 +6165,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w39",
   "code": "ST-W39",
-  "name": "3-Shutter Window with Centre Light & Louvres",
+  "name": "3-Shutter Window with Centre Light & Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w39.webp",
@@ -6303,7 +6186,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w40",
   "code": "ST-W40",
-  "name": "2-Shutter Grid Window with Louvres",
+  "name": "2-Shutter Grid Window with Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w40.webp",
@@ -6324,7 +6207,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w41",
   "code": "ST-W41",
-  "name": "3-Shutter Window with Top Grille & Louvres",
+  "name": "3-Shutter Window with Top Grille & Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w41.webp",
@@ -6345,7 +6228,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w42",
   "code": "ST-W42",
-  "name": "3-Shutter Compact Window with Top Grille & Louvres",
+  "name": "3-Shutter Compact Window with Top Grille & Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w42.webp",
@@ -6366,7 +6249,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w43",
   "code": "ST-W43",
-  "name": "3-Shutter Compact Grid Window with Louvres",
+  "name": "3-Shutter Compact Grid Window with Louvers",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w43.webp",
@@ -6387,7 +6270,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w44",
   "code": "ST-W44",
-  "name": "3-Shutter Window with Centre Light & Louvres · Compact",
+  "name": "3-Shutter Window with Centre Light & Louvers · Compact",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w44.webp",
@@ -6471,7 +6354,7 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "st-w48",
   "code": "ST-W48",
-  "name": "Casement Ventilator with Louvres",
+  "name": "2 Shutter Ventilator",
   "category": "steel",
   "sub": "Steel windows",
   "image": "images/catalogue/steel/st-w48.webp",
@@ -6513,17 +6396,6 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
 ];
 
 export const GENERATED_REFERENCES: CatalogueItem[] = [
- {
-  "slug": "al-colours",
-  "code": "AL-COLOURS",
-  "name": "Anodising & powder-coat colours",
-  "category": "aluminium",
-  "sub": "Colours",
-  "image": "images/catalogue/aluminium/al-colours.webp",
-  "thumb": "images/catalogue/aluminium/al-colours-sm.webp",
-  "w": 1588,
-  "h": 2086
- },
  {
   "slug": "fr-spec",
   "code": "FR-SPEC",

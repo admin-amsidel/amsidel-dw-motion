@@ -49,8 +49,8 @@ export const SITE = {
   },
   /** Opening hours for search engines (24-hour clock); `hours` above is what visitors read. */
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
-  /** Towns we serve, first one is the home town. Add towns only once you actually cover them. */
-  serviceAreas: ['Kothamangalam'],
+  /** Where we supply and install: the whole state ("Serving all of Kerala"). */
+  serviceRegion: 'Kerala',
   /** Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ'. Empty = no analytics loaded. */
   ga4: '',
   // Free site-visit booking form (/site-visit). Add towns to `areas` as service expands.
@@ -84,8 +84,7 @@ export function showroomAddress(): string {
   return [s.building, s.street, s.town, `${s.state} ${s.pin}`].filter(Boolean).join(', ');
 }
 
-/** "Kothamangalam" or "Kothamangalam, Muvattupuzha and nearby areas". */
+/** "all of Kerala", as in "Serving all of Kerala". */
 export function serviceAreaText(): string {
-  const a: readonly string[] = SITE.serviceAreas;
-  return (a.length > 1 ? a.slice(0, -1).join(', ') + ', ' + a[a.length - 1] : a[0]) + ' and nearby areas';
+  return 'all of ' + SITE.serviceRegion;
 }

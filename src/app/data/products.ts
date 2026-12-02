@@ -28,7 +28,7 @@ export interface CatalogueCategory {
 /** A product (or a reference sheet) as the import script writes it. */
 export interface CatalogueItem {
   slug: string;
-  /** Amsidel product code, e.g. "ST-027". The only code customers see. */
+  /** Amsidel product code, e.g. "ST-027". Internal: in page addresses and enquiry emails, never shown on the site. */
   code: string;
   name: string;
   category: string;
@@ -104,6 +104,19 @@ export function productBySlug(slug: string | null | undefined): Product | undefi
 export function productByCode(code: string): Product | undefined {
   const m = code.trim().toUpperCase().match(/^([A-Z]{2})\s*-?\s*(\d{1,3})$/);
   return m ? productByCodeMap.get(`${m[1]}-${m[2].padStart(3, '0')}`) : undefined;
+}
+
+/**
+ * The name, plus what tells it apart when another design in the same range has the same name: its section
+ * ("Yaris · FRP glass doors") or, within one section, its size ("Steel Door · 20 MOBH, 2050 × 1080 mm").
+ * For page titles and search data; the page itself shows the plain name. (Product codes are not shown anywhere.)
+ */
+export function uniqueName(p: Product): string {
+  const twins = PRODUCTS.filter((o) => o !== p && o.category === p.category && o.name === p.name);
+  if (!twins.length) return p.name;
+  if (twins.every((o) => o.sub !== p.sub)) return `${p.name} · ${p.sub}`;
+  const size = p.details.find(([k]) => k === 'Size')?.[1].match(/^(\d+)\s*×\s*([\d/]+)/);
+  return size ? `${p.name}, ${size[1]} × ${size[2]} mm` : `${p.name} · ${p.sub}`;
 }
 
 /** The sections of a range, in catalogue order. */

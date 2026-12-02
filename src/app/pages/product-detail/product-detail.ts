@@ -4,7 +4,7 @@
  */
 import { Component, computed, effect, HostListener, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { categoryBySlug, productBySlug, productsIn } from '../../data/products';
+import { categoryBySlug, productBySlug, productsIn, uniqueName } from '../../data/products';
 import { SITE, whatsappHref } from '../../data/site.config';
 import { ProductCard } from '../../shared/product-card';
 import { QuoteForm } from '../../shared/quote-form';
@@ -23,7 +23,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
             <li><a routerLink="/">Home</a></li>
             <li><a routerLink="/products">Products</a></li>
             <li><a [routerLink]="['/category', c.slug]">{{ c.short }}</a></li>
-            <li>{{ p.code }}</li>
+            <li>{{ p.name }}</li>
           </ol>
         </div>
       </div>
@@ -32,7 +32,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
         <div class="container detail__grid">
           <div class="detail__media">
             <button type="button" class="zoom-btn" (click)="zoom.set('fit')" [attr.aria-label]="'Tap to zoom: photo of ' + p.name">
-              <img [src]="p.image" [alt]="p.name + ' (' + p.code + '), ' + c.name" [width]="p.w" [height]="p.h" fetchpriority="high" />
+              <img [src]="p.image" [alt]="p.name + ', ' + c.name" [width]="p.w" [height]="p.h" fetchpriority="high" />
               <span class="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" /></svg>
                 Tap to zoom
@@ -41,8 +41,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
           </div>
           <div class="detail__info">
             <p class="kicker">{{ c.name }} · {{ p.sub }}</p>
-            <h1>{{ p.name }} <span class="h1-code">{{ p.code }}</span></h1>
-            <p class="model">Product code: <strong>{{ p.code }}</strong></p>
+            <h1>{{ p.name }}</h1>
             <p class="desc">{{ c.description }}</p>
 
             <h2 class="sub">Highlights</h2>
@@ -80,10 +79,10 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
         <div class="container enquire">
           <div>
             <p class="kicker">Enquiry</p>
-            <h2 id="enquire">Interested in {{ p.code }}?</h2>
+            <h2 id="enquire">Interested in this design?</h2>
             <p class="desc">Tell us where it's going and we'll come back with options, a price and a time for a free site visit.</p>
           </div>
-          <app-quote-form [interest]="c.name" [productName]="p.name + ' (' + p.code + ')'" />
+          <app-quote-form [interest]="c.name" [productName]="p.name + ', ' + c.name" [productCode]="p.code" />
         </div>
       </section>
 
@@ -92,7 +91,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
           <img [src]="p.image" [alt]="p.name" (click)="$event.stopPropagation(); zoom.set(z === 'fit' ? 'full' : 'fit')"
                [title]="z === 'fit' ? 'Click for actual size' : 'Click to fit the screen'" />
           <button type="button" class="lightbox__close" aria-label="Close" (click)="zoom.set(null)">×</button>
-          <span class="lightbox__note">{{ p.code }} · {{ p.w }} × {{ p.h }} px · {{ z === 'fit' ? 'click the photo for actual size' : 'scroll to look around' }}</span>
+          <span class="lightbox__note">{{ p.w }} × {{ p.h }} px · {{ z === 'fit' ? 'click the photo for actual size' : 'scroll to look around' }}</span>
         </div>
       }
 
@@ -144,12 +143,10 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
     }
     .lightbox__note { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); color: rgba(255, 255, 255, .75); font-size: .8rem; white-space: nowrap; }
     h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
-    .model { color: var(--muted); margin: 8px 0 0; }
     .desc { color: var(--muted); margin: 18px 0 0; max-width: 60ch; }
     .sub { font-size: 1.3rem; margin: 30px 0 12px; }
     .hl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
     .hl li::marker { color: var(--brass); }
-    .h1-code { font-family: var(--body); font-size: .5em; font-weight: 600; letter-spacing: .06em; color: var(--muted); white-space: nowrap; vertical-align: middle; }
     .specs { margin: 28px 0 0; border-top: 1px solid var(--line); }
     .specs div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .specs dt { font-weight: 600; font-size: .9rem; }
@@ -189,10 +186,10 @@ export class ProductDetail {
   protected readonly hasSize = computed(() => !!this.product()?.details.some(([k]) => /size|height|width/i.test(k)));
   protected readonly wa = computed(() => {
     const p = this.product();
-    return SITE.whatsapp && SITE.whatsappActive && p ? whatsappHref(`Hello Amsidel, I'm interested in ${p.name} (${p.code}).`) : '';
+    return SITE.whatsapp && SITE.whatsappActive && p ? whatsappHref(`Hello Amsidel, I'm interested in ${p.name} (${this.category()?.name}).`) : '';
   });
   protected readonly mail = computed(
-    () => `mailto:${SITE.altEmail}?subject=${encodeURIComponent('Enquiry – ' + (this.product()?.name ?? '') + ' (' + (this.product()?.code ?? '') + ')')}`,
+    () => `mailto:${SITE.altEmail}?subject=${encodeURIComponent('Enquiry – ' + (this.product()?.name ?? '') + ' (' + (this.category()?.name ?? '') + ')')}`,
   );
 
   constructor() {
@@ -208,14 +205,14 @@ export class ProductDetail {
       const c = this.category()!;
       const path = '/product/' + p.slug;
       const description = describe(
-        `${p.name} (${p.code}), ${c.short} range.`,
+        `${p.name}, ${c.short} range.`,
         specItems(p.details, c.tagline),
         `Made to measure and installed by Amsidel, ${SITE.showroom.town}. Free quote.`,
         158,
         '; ',
       );
       seo.update({
-        title: productTitle(p.name, p.code),
+        title: productTitle(uniqueName(p), c.short),
         description,
         path,
         image: p.image,
@@ -224,16 +221,14 @@ export class ProductDetail {
           {
             '@context': 'https://schema.org',
             '@type': 'Product',
-            name: `${p.name} (${p.code})`,
-            sku: p.code,
-            productID: p.code,
+            name: uniqueName(p),
             image: absUrl(p.image),
             description,
             brand: { '@type': 'Brand', name: SITE.brand },
             category: c.name,
             url: absUrl(path),
           },
-          breadcrumbLd([['Home', '/'], ['Products', '/products'], [c.name, '/category/' + c.slug], [p.code, path]]),
+          breadcrumbLd([['Home', '/'], ['Products', '/products'], [c.name, '/category/' + c.slug], [p.name, path]]),
         ],
       });
     });
@@ -251,8 +246,12 @@ function specItems(details: [string, string][], fallback: string): string[] {
   return items.length ? items : [fallback];
 }
 
-/** "Name (CODE) · Amsidel Doors & Windows", shortened to stay within 60 characters (search results cut longer ones). */
-function productTitle(name: string, code: string): string {
-  const base = `${name} (${code})`;
-  return [`${base} · Amsidel Doors & Windows`, `${base} · Amsidel`].find((t) => t.length <= 60) ?? base;
+/**
+ * "Name – Range · Amsidel Doors & Windows", shortened to stay within 60 characters (search results cut longer ones).
+ * The range tells apart designs with the same name in two ranges (WPC and steel windows); it is left out when the
+ * name already says it ("Steel Door · 20 MOBH").
+ */
+function productTitle(name: string, range: string): string {
+  const base = name.toLowerCase().includes(range.toLowerCase()) ? name : `${name} – ${range}`;
+  return [`${base} · Amsidel Doors & Windows`, `${base} · Amsidel`, base].find((t) => t.length <= 60) ?? name;
 }

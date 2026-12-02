@@ -85,7 +85,7 @@ import { QuoteForm } from '../../shared/quote-form';
             <h2>Visit our showroom</h2>
             <p>
               See uPVC, aluminium, WPC and steel samples, finishes and hardware at our showroom on {{ site.showroom.street }},
-              {{ site.showroom.town }}. We measure and install across {{ areas }}.
+              {{ site.showroom.town }}. We measure and install in {{ areas }}.
             </p>
             <iframe
               class="map"

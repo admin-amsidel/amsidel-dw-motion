@@ -56,7 +56,7 @@ import { breadcrumbLd, describe, Seo } from '../../shared/seo';
             <p class="kicker">Designs</p>
             <h2>{{ c.name }} collection</h2>
             <span class="title-rule"></span>
-            <p class="count">{{ products().length }} designs · tap any design for its details and code</p>
+            <p class="count">{{ products().length }} designs · tap any design for its details</p>
           </div>
           @if (sections().length > 1) {
             <nav class="jump" aria-label="Sections">

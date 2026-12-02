@@ -121,7 +121,7 @@
           @for (p of v.products; track p.slug) {
             <a class="sx-model" [routerLink]="['/product', p.slug]">
               <img [src]="p.icon" [alt]="p.name + ' — ' + v.cat.short" loading="lazy" width="44" height="56" />
-              <span><strong>{{ p.name }}</strong><small>{{ p.code }}</small></span>
+              <span><strong>{{ p.name }}</strong><small>{{ p.sub }}</small></span>
             </a>
           }
           <a class="sx-model sx-model--all" [routerLink]="['/category', v.slug]">Explore all {{ v.count }} <span aria-hidden="true">&rarr;</span></a>

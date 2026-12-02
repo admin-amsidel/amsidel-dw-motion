@@ -98,6 +98,8 @@ export class QuoteForm implements OnInit {
   readonly interest = input('');
   /** Specific product the visitor is looking at, included in the email when set. */
   readonly productName = input('');
+  /** Only in the email to the team, so they know the exact design; never shown on the site. */
+  readonly productCode = input('');
 
   protected readonly site = SITE;
   protected readonly categories = CATEGORIES;
@@ -150,7 +152,9 @@ export class QuoteForm implements OnInit {
         details: [
           { label: 'City', value: v.city },
           { label: 'Enquiry about', value: v.product || 'Not sure yet' },
-          ...(this.productName() ? [{ label: 'Product', value: this.productName() }] : []),
+          ...(this.productName()
+            ? [{ label: 'Product', value: this.productName() + (this.productCode() ? ` (code ${this.productCode()})` : '') }]
+            : []),
         ],
         message: v.message,
         messageLabel: 'Tell us about your project',

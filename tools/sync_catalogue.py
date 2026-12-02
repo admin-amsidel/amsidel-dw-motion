@@ -34,6 +34,44 @@ GROUP = {'upvc': 'doors-windows', 'aluminium': 'doors-windows', 'wpc': 'doors-wi
 APPLICATIONS = {**APPLICATIONS, 'steel': ['Main entrances', 'Independent houses', 'Villas', 'Window openings']}
 
 
+# ---- Website corrections not (yet) in the catalogue's website.json: catalogue revision 9 (2026-12-02), see
+# WEBSITE-CORRECTIONS.md. Applied on every sync, so they stay until the catalogue data has them too (then they
+# simply change nothing).
+REMOVED_CODES = {'ST-201', 'ST-202', 'ST-203', 'ST-204', 'ST-205',  # imported steel doors
+                 'AL-202',  # sliding & casement windows with safety grill
+                 'AL-COLOURS'}  # aluminium colour card (reference sheet), removed from the website on 2026-12-02
+NEW_NAMES = {
+    # WPC louver windows: the section name already says "louver"
+    'WP-201': '2-Shutter Window', 'WP-202': 'Bay Window', 'WP-203': 'Window with Top Shutters',
+    'WP-204': '3-Shutter Wide Window', 'WP-205': 'Single Window', 'WP-206': '3-Shutter Window',
+    'WP-207': '2-Shutter Wide Window', 'WP-208': 'Window with Centre Top Light', 'WP-209': '4-Shutter Window',
+    'WP-228': '2 Shutter Ventilator', 'ST-W48': '2 Shutter Ventilator',
+}
+NEW_INTROS = {
+    'steel': 'Galvanised steel entrance doors with real-wood-look and modern finishes, in single, mother-son and double '
+             'formats, and matching steel windows with safety grilles and louvers. Classic door series use a 70 mm '
+             'frame; premium series a 90 mm frame.',
+}
+
+
+def louver(text: str) -> str:
+    """Amsidel spells it "louver": Louvre -> Louver, louvres -> louvers."""
+    return re.sub(r'\b([Ll])ouvre(s?)\b', lambda m: m[1] + 'ouver' + m[2], text)
+
+
+def apply_corrections(site: dict) -> None:
+    site['products'] = [p for p in site['products'] if p['code'] not in REMOVED_CODES]
+    for p in site['products']:
+        p['name'] = louver(NEW_NAMES.get(p['code'], p['name']))
+        p['sub'] = louver(p['sub'])
+        if isinstance(p.get('details'), dict):
+            p['details'] = {k: louver(v) for k, v in p['details'].items()}
+    for c in site['categories']:
+        c['intro'] = louver(NEW_INTROS.get(c['id'], c['intro']))
+        c['tag'] = louver(c['tag'])
+        c['feats'] = [louver(f) for f in c['feats']]
+
+
 def current_items() -> dict:
     """code -> item, for products and reference sheets currently on the website."""
     text = TS.read_text(encoding='utf-8')
@@ -60,6 +98,7 @@ def main() -> None:
     dry = '--dry-run' in sys.argv
     src = Path(args[0]).resolve()
     site = json.loads((src / 'data' / 'website.json').read_text(encoding='utf-8'))
+    apply_corrections(site)
     have = current_items()
     force = replaced_codes(src)
 

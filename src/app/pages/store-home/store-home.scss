@@ -180,12 +180,13 @@
 .why__num {
   font-family: var(--display);
   font-size: 1.8rem;
-  color: var(--line);
+  /* gold on white: about 4:1, enough for text this large (light gray was too faint to read) */
+  color: var(--brass);
   transition: color 0.25s;
 }
 
 .why__item:hover .why__num {
-  color: var(--brass);
+  color: var(--brass-dark);
 }
 
 /* Steps */

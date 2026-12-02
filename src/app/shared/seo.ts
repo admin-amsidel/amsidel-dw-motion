@@ -9,7 +9,7 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { SITE, showroomAddress } from '../data/site.config';
+import { SITE } from '../data/site.config';
 
 export interface SeoPage {
   title: string;
@@ -125,6 +125,19 @@ const ID = {
 };
 
 /** The showroom: a local business (Store + HomeAndConstructionBusiness). */
+/** The showroom's postal address (the same in every block, as on the Google Business Profile). */
+function addressLd(): object {
+  const s = SITE.showroom;
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: [s.building, s.street].filter(Boolean).join(', '),
+    addressLocality: s.town,
+    addressRegion: s.state,
+    postalCode: s.pin,
+    addressCountry: s.country,
+  };
+}
+
 export function storeLd(): object {
   const s = SITE.showroom;
   return {
@@ -134,19 +147,12 @@ export function storeLd(): object {
     name: SITE.brand,
     legalName: SITE.company,
     url: SITE.url + '/',
-    logo: absUrl('brand/asd-dw-logo@2x.webp'),
+    logo: absUrl('brand/asd-dw-logo-2x.webp'),
     image: absUrl(SHARE_IMAGE),
     telephone: SITE.phone.replace(/\s+/g, ''),
     email: SITE.email || SITE.altEmail,
     description: DEFAULT_DESCRIPTION,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: [s.building, s.street].filter(Boolean).join(', '),
-      addressLocality: s.town,
-      addressRegion: s.state,
-      postalCode: s.pin,
-      addressCountry: s.country,
-    },
+    address: addressLd(),
     geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng },
     hasMap: s.map,
     openingHoursSpecification: [
@@ -167,9 +173,9 @@ export function organizationLd(): object {
     legalName: SITE.company,
     brand: { '@type': 'Brand', name: SITE.brand },
     url: SITE.url + '/',
-    logo: absUrl('brand/asd-dw-logo@2x.webp'),
+    logo: absUrl('brand/asd-dw-logo-2x.webp'),
     email: SITE.email || SITE.altEmail,
-    address: showroomAddress(),
+    address: addressLd(),
     contactPoint: { '@type': 'ContactPoint', telephone: SITE.phone.replace(/\s+/g, ''), contactType: 'customer service', areaServed: 'IN' },
   };
 }
@@ -187,17 +193,19 @@ export function breadcrumbLd(trail: [string, string][]): object {
   };
 }
 
-/** `lead`, then as much of `middle` as fits, then `tail` (the call to action), within about `max` characters. */
-export function describe(lead: string, middle: string, tail: string, max = 158): string {
-  const room = max - lead.length - tail.length - 2;
-  const mid = middle && room > 20 ? clip(middle, room).replace(/…$/, '') : '';
-  return [lead, mid && mid.replace(/[.s]+$/, '') + '.', tail].filter(Boolean).join(' ');
-}
-
-/** Cuts text to about `max` characters at a word break. */
-export function clip(text: string, max = 158): string {
-  const t = text.replace(/\s+/g, ' ').trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max - 1);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:·–-]+$/, '') + '…';
+/**
+ * `lead`, then as many of `items` as fit, then `tail` (the call to action), within `max` characters. Items are
+ * used whole or not at all, so the text is never cut off mid-phrase; they are joined with `sep`.
+ */
+export function describe(lead: string, items: string[], tail: string, max = 158, sep = ', '): string {
+  let mid = '';
+  for (const raw of items) {
+    let item = raw.replace(/\s+/g, ' ').trim().replace(/[.\s]+$/, '');
+    if (!item) continue;
+    // mid-sentence: "Weather sealed" -> "weather sealed" (but not "uPVC", "WPC" or "EPDM")
+    if (mid && sep === ', ' && /^[A-Z][a-z]/.test(item)) item = item[0].toLowerCase() + item.slice(1);
+    const next = mid ? mid + sep + item : item;
+    if (lead.length + next.length + tail.length + 3 <= max) mid = next;
+  }
+  return [lead, mid && mid + '.', tail].filter(Boolean).join(' ');
 }

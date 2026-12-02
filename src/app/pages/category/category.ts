@@ -121,7 +121,7 @@ import { breadcrumbLd, describe, Seo } from '../../shared/seo';
             @for (o of others(); track o.slug) {
               <li>
                 <a [routerLink]="['/category', o.slug]">
-                  <img [src]="o.thumb" [alt]="o.name + ' sample'" width="64" height="64" loading="lazy" />
+                  <img [src]="o.icon" [alt]="o.name + ' sample'" width="64" height="64" loading="lazy" />
                   <span>{{ o.name }}</span>
                 </a>
               </li>
@@ -221,7 +221,7 @@ export class CategoryPage {
         title: `${c.name} in ${SITE.showroom.town} · Amsidel`,
         description: describe(
           `${c.name} in ${SITE.showroom.town}: ${c.tagline.toLowerCase()}.`,
-          c.features.slice(0, 2).join(', '),
+          c.features,
           'Visit our Thankalam showroom or book a free site visit.',
         ),
         path,

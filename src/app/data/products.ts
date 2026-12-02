@@ -45,12 +45,17 @@ export interface CatalogueItem {
   details?: [string, string][];
 }
 
-export type Category = CatalogueCategory & { cover: string };
+/** Smallest copy of a thumbnail (160 px, "-xs.webp" next to the "-sm.webp"): menus, model lists, chat. */
+export const iconOf = (thumb: string) => thumb.replace(/-sm\.webp$/, '-xs.webp');
+
+export type Category = CatalogueCategory & { cover: string; /** See iconOf(). */ icon: string };
 
 export interface Product extends CatalogueItem {
   /** Same as `code`; kept for older templates. */
   model: string;
   details: [string, string][];
+  /** See iconOf(). */
+  icon: string;
 }
 
 /** A section of a range with its products, in catalogue order. */
@@ -59,10 +64,15 @@ export interface Section {
   products: Product[];
 }
 
-export const CATEGORIES: Category[] = GENERATED_CATEGORIES.map((c) => ({ ...c, cover: c.banner }));
+export const CATEGORIES: Category[] = GENERATED_CATEGORIES.map((c) => ({ ...c, cover: c.banner, icon: iconOf(c.thumb) }));
 
 // the catalogue's products, then the ones added on the website only (catalogue.extra.ts)
-export const PRODUCTS: Product[] = [...GENERATED_PRODUCTS, ...EXTRA_PRODUCTS].map((p) => ({ ...p, model: p.code, details: p.details ?? [] }));
+export const PRODUCTS: Product[] = [...GENERATED_PRODUCTS, ...EXTRA_PRODUCTS].map((p) => ({
+  ...p,
+  model: p.code,
+  details: p.details ?? [],
+  icon: iconOf(p.thumb),
+}));
 
 /** Colour cards, profile drawings, glass designs and spec sheets: shown on the range pages, not as products. */
 export const REFERENCES: CatalogueItem[] = GENERATED_REFERENCES;

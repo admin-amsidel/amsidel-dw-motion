@@ -272,6 +272,11 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || closed || !Element.prototype.animate) return;
   function start() { if (!started) { started = true; loop(); } }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else setTimeout(start, 0);
+  // after the page has fully loaded and the browser is idle, so the stories never compete with the page itself
+  function idle() {
+    if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 4000 });
+    else setTimeout(start, 1000);
+  }
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
 })();

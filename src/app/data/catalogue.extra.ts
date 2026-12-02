@@ -4,8 +4,9 @@
  */
 // Products added on the website only, not in the brochure catalogue. catalogue.generated.ts is rewritten by
 // tools/sync_catalogue.py; this file is not, so these products survive a catalogue sync.
-// Images: public/images/catalogue-extra/<range>/<code>.webp (+ -sm.webp, at most 600 px); the source sheets they
-// were cut from are kept outside the repo in ../image-originals/catalogue-extra.
+// Images: public/images/catalogue-extra/<range>/<code>.webp (+ -sm.webp, at most 600 px, and -xs.webp from
+// tools/make_icons.py); the source sheets they were cut from are kept outside the repo in
+// ../image-originals/catalogue-extra.
 import type { CatalogueItem } from './products';
 
 const upvc = (code: string, name: string, sub: string, w: number, h: number, details: [string, string][]): CatalogueItem => {

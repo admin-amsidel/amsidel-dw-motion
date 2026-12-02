@@ -156,6 +156,8 @@ def main() -> None:
         f'export const GENERATED_REFERENCES: CatalogueItem[] = {json.dumps(references, ensure_ascii=False, indent=1)};\n'
     )
     ts.write_text(body, encoding='utf-8')
+    import make_icons  # the 160 px "-xs" copies for menus and lists
+    make_icons.main()
 
     size = sum(f.stat().st_size for f in out_img.rglob('*.webp'))
     print(f'{len(categories)} ranges, {len(products)} products, {len(references)} reference sheets')

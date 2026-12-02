@@ -82,7 +82,7 @@
 
         @if (m.product; as p) {
           <a class="product" [routerLink]="['/product', p.slug]">
-            <img [src]="p.thumb" alt="" width="72" height="72" loading="lazy" />
+            <img [src]="p.icon" alt="" width="72" height="72" loading="lazy" />
             <span>
               <strong>{{ p.name }}</strong>
               <small>{{ p.code }} · View details →</small>

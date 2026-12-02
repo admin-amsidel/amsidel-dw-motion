@@ -24,6 +24,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from import_catalogue import (APPLICATIONS, EXCLUDED_SECTIONS, FULL_MAX, QUALITY_FULL, QUALITY_THUMB, SHORT,  # noqa: E402
                               THUMB_MAX, slugify, to_webp)
+import make_icons  # noqa: E402
 
 WEB = Path(__file__).resolve().parent.parent
 IMG = WEB / 'public' / 'images' / 'catalogue'
@@ -131,6 +132,8 @@ def main() -> None:
             f'export const GENERATED_REFERENCES: CatalogueItem[] = {json.dumps(references, ensure_ascii=False, indent=1)};\n'
         )
         TS.write_text(body, encoding='utf-8')
+        # the 160 px "-xs" copies of the thumbnails (and removal of ones whose product is gone)
+        make_icons.main()
         # empty range folders (removed ranges)
         for d in IMG.iterdir():
             if d.is_dir() and not any(d.iterdir()):

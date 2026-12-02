@@ -1,0 +1,28 @@
+# Browser caching rules, applied by Cloudflare (Workers static assets read this file from the build output).
+# https://developers.cloudflare.com/workers/static-assets/headers/
+# Pages (HTML) are not listed: they keep Cloudflare's default, so a new deploy shows at once.
+
+# Angular's bundles: the file name changes whenever the content does, so they can be kept for a year.
+/main-*
+  Cache-Control: public, max-age=31536000, immutable
+/chunk-*
+  Cache-Control: public, max-age=31536000, immutable
+/polyfills-*
+  Cache-Control: public, max-age=31536000, immutable
+/styles-*
+  Cache-Control: public, max-age=31536000, immutable
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and logos keep their names when replaced (catalogue sync), so: fresh for 7 days, then the browser
+# shows the copy it has and checks for a new one in the background (for up to 30 more days).
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/brand/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# The story strip scripts
+/amsidel-*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

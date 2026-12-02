@@ -85,6 +85,10 @@ python tools/sync_catalogue.py "D:/02-Personal/Amsidel/amsidel-Brochere/new-comb
 ```
 It writes a report of what changed to `tools/last_sync.json`.
 
+Every product image comes in three sizes: `<code>.webp` (product page), `<code>-sm.webp` (about 600 px, grids) and
+`<code>-xs.webp` (160 px, for menus, the home page's model lists and the chat). Both scripts make the `-xs` copies
+through `tools/make_icons.py`; after adding website-only images by hand, run `python tools/make_icons.py`.
+
 `tools/import_catalogue.py` is the full re-import: it wipes `public/images/catalogue` and regenerates every image
 from the catalogue, so it would overwrite the website's cleaned images. Only use it to rebuild from scratch.
 

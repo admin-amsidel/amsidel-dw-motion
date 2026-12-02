@@ -25,13 +25,13 @@ const paths = Object.keys(routes)
   .map((r) => (r.startsWith('/') ? r : '/' + r))
   .filter((r) => r !== '/404' && !r.includes('*'));
 const priority = (p) => (p === '/' ? '1.0' : p === '/products' || p.startsWith('/category/') ? '0.9' : p.startsWith('/product/') ? '0.7' : '0.6');
-const today = new Date().toISOString().slice(0, 10);
+// no <lastmod>: the build date would claim every page changed on every deploy, so search engines learn to ignore it
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...paths
     .sort((a, b) => priority(b).localeCompare(priority(a)) || a.localeCompare(b))
-    .map((p) => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod><priority>${priority(p)}</priority></url>`),
+    .map((p) => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc><priority>${priority(p)}</priority></url>`),
   '</urlset>',
   '',
 ].join('\n');

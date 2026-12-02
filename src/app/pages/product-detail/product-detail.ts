@@ -31,7 +31,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
       <section class="section detail">
         <div class="container detail__grid">
           <div class="detail__media">
-            <button type="button" class="zoom-btn" (click)="zoom.set('fit')" [attr.aria-label]="'Enlarge the photo of ' + p.name">
+            <button type="button" class="zoom-btn" (click)="zoom.set('fit')" [attr.aria-label]="'Tap to zoom: photo of ' + p.name">
               <img [src]="p.image" [alt]="p.name + ' (' + p.code + '), ' + c.name" [width]="p.w" [height]="p.h" fetchpriority="high" />
               <span class="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" /></svg>
@@ -41,7 +41,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
           </div>
           <div class="detail__info">
             <p class="kicker">{{ c.name }} · {{ p.sub }}</p>
-            <h1>{{ p.name }}</h1>
+            <h1>{{ p.name }} <span class="h1-code">{{ p.code }}</span></h1>
             <p class="model">Product code: <strong>{{ p.code }}</strong></p>
             <p class="desc">{{ c.description }}</p>
 
@@ -149,6 +149,7 @@ import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
     .sub { font-size: 1.3rem; margin: 30px 0 12px; }
     .hl { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
     .hl li::marker { color: var(--brass); }
+    .h1-code { font-family: var(--body); font-size: .5em; font-weight: 600; letter-spacing: .06em; color: var(--muted); white-space: nowrap; vertical-align: middle; }
     .specs { margin: 28px 0 0; border-top: 1px solid var(--line); }
     .specs div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .specs dt { font-weight: 600; font-size: .9rem; }
@@ -206,11 +207,15 @@ export class ProductDetail {
       this.zoom.set(null);
       const c = this.category()!;
       const path = '/product/' + p.slug;
-      const spec = p.details.map(([k, v]) => (k === 'Use' ? v.replace(/.$/, '') : `${k}: ${v}`)).join(', ') || c.tagline;
-      const description = describe(`${p.name} (${p.code}), ${c.short} range.`, spec, `Made to measure and installed by Amsidel, ${SITE.showroom.town}. Free quote.`);
+      const description = describe(
+        `${p.name} (${p.code}), ${c.short} range.`,
+        specItems(p.details, c.tagline),
+        `Made to measure and installed by Amsidel, ${SITE.showroom.town}. Free quote.`,
+        158,
+        '; ',
+      );
       seo.update({
-        // long product names drop the brand's second half so the title fits search results (~65 characters)
-        title: `${p.name} (${p.code}) · Amsidel` + (p.name.length + p.code.length > 26 ? '' : ' Doors & Windows'),
+        title: productTitle(p.name, p.code),
         description,
         path,
         image: p.image,
@@ -233,4 +238,21 @@ export class ProductDetail {
       });
     });
   }
+}
+
+/** Catalogue fields that read badly in a search snippet: design codes, sizes without units, photo notes. */
+const SNIPPET_SKIP = new Set(['Design', 'Size', 'Shown in']);
+
+/** The product's details as whole phrases for the meta description, e.g. "Material: WPC", "Colour: Wood finish". */
+function specItems(details: [string, string][], fallback: string): string[] {
+  const items = details
+    .filter(([k, v]) => !SNIPPET_SKIP.has(k) && v !== '—' && !(k === 'Type' && /^[A-Z0-9/ -]+$/.test(v)))
+    .map(([k, v]) => (k === 'Use' ? v : `${k}: ${v.replace(/ · /g, k === 'Colours' ? ' or ' : ', ')}`));
+  return items.length ? items : [fallback];
+}
+
+/** "Name (CODE) · Amsidel Doors & Windows", shortened to stay within 60 characters (search results cut longer ones). */
+function productTitle(name: string, code: string): string {
+  const base = `${name} (${code})`;
+  return [`${base} · Amsidel Doors & Windows`, `${base} · Amsidel`].find((t) => t.length <= 60) ?? base;
 }

@@ -78,6 +78,8 @@ export class Showcase {
   protected readonly autoplay = signal(!this.reduced);
   /** Current step (0..2) of each module. */
   protected readonly steps = signal<number[]>(SHOWCASE_VIEWS.map(() => 0));
+  /** No 3D (no WebGL, or a device too slow for it): flat photos stand in. */
+  protected readonly noGl = signal(false);
 
   private readonly router = inject(Router);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('gl');
@@ -106,6 +108,8 @@ export class Showcase {
   private idleFrames = 0;
   private u = 1;
   private destroyed = false;
+  /** Frame-time check right after the scene starts: rendered frames seen, and how many were slow. */
+  private speed = { frames: 0, slow: 0 };
 
   constructor() {
     const destroy = inject(DestroyRef);
@@ -143,14 +147,16 @@ export class Showcase {
   /** The 3D scene: three.js is downloaded here, after the page has loaded. */
   private async start(): Promise<void> {
     if (this.destroyed) return;
+    if (!hasGpu()) {
+      this.fallBack();
+      return;
+    }
     try {
       const { Stage } = await import('./stage');
       if (this.destroyed) return;
       this.stage = new Stage(this.canvas().nativeElement);
     } catch {
-      // no WebGL: the page still works, the boxes show their flat photos (see .no-gl styles)
-      this.heroEl().nativeElement.closest('.sx')?.classList.add('no-gl');
-      this.finishIntro();
+      this.fallBack();
       return;
     }
     for (const v of this.views) {
@@ -185,6 +191,33 @@ export class Showcase {
     // the intro (if any) is over: run the entrance now that there are units to show; otherwise finishIntro() does
     if (this.introDone()) this.enterHero();
     this.raf = requestAnimationFrame(this.frame);
+  }
+
+  /** No 3D: the page still works, the hero and the modules show flat photos (see .no-gl styles). */
+  private fallBack(): void {
+    cancelAnimationFrame(this.raf);
+    this.stage?.dispose();
+    this.stage = undefined;
+    this.heroUnits = [];
+    this.rigs = [];
+    // stop any entrance sweep where it is: the arrows and dots step from the range on screen
+    this.tween = undefined;
+    this.pos = this.shown;
+    this.noGl.set(true);
+    this.heroEl().nativeElement.closest('.sx')?.classList.add('no-gl');
+    this.finishIntro();
+  }
+
+  /**
+   * Some GPUs pass the WebGL checks but still draw slowly. Of the rendered frames 30–60 after the start (the first
+   * ones also upload textures), if half take over 40 ms the 3D is dropped for the flat photos.
+   */
+  private checkSpeed(ms: number): void {
+    const s = this.speed;
+    if (s.frames > 60) return;
+    s.frames++;
+    if (s.frames > 30 && ms > 40) s.slow++;
+    if (s.slow >= 15) this.fallBack();
   }
 
   private readonly onResize = () => {
@@ -252,6 +285,13 @@ export class Showcase {
     const from = this.pos;
     const d = Math.abs(target - from);
     if (d < 0.001) return;
+    if (this.noGl()) {
+      // no frame loop runs without 3D: switch the range straight away
+      this.pos = target;
+      const i = mod(target, N);
+      if (i !== this.shown) this.changeTo(i, target > from ? 1 : -1);
+      return;
+    }
     this.tween = this.reduced
       ? { from: target, to: target, start: 0, dur: 1, ease: (t) => t }
       : { from, to: target, start: performance.now(), dur: 650 + 160 * Math.max(0, Math.round(d) - 1), ease: slideEase };
@@ -383,7 +423,11 @@ export class Showcase {
     // keep drawing while anything moves; when nothing is on screen draw one clearing frame, then idle
     if (active > 0) this.idleFrames = 0;
     else this.idleFrames++;
-    if (this.idleFrames < 2) stage.render();
+    if (this.idleFrames < 2) {
+      const t0 = performance.now();
+      stage.render();
+      this.checkSpeed(performance.now() - t0);
+    }
   };
 
   /** Places the hero units. Returns how many are visible. */
@@ -695,6 +739,25 @@ function measureCtx(): CanvasRenderingContext2D {
 function headerHeight(): number {
   const h = document.querySelector('app-store-shell .header');
   return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+}
+
+/**
+ * Is there a GPU behind WebGL 2? Without one (servers, some old PCs) the browser draws in software, where each
+ * 3D frame takes tens of milliseconds and the page freezes. Checked on a throwaway canvas before three.js is
+ * downloaded, so those visitors don't load it at all.
+ */
+function hasGpu(): boolean {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    // some software renderers pass the flag above (e.g. Chrome's SwiftShader when chosen explicitly)
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
 }
 
 /** Runs `fn` after the page's load event, when the browser is idle (or within about 1.5 s). */

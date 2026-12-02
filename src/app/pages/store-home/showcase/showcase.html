@@ -6,7 +6,7 @@
     <div class="sx-intro" [class.is-done]="introDone()" (animationend)="onIntroEnd($event)" role="presentation">
       <div class="sx-intro__light"></div>
       <div class="sx-intro__stamp">
-        <img src="brand/asd-dw-logo@2x.webp" alt="" width="132" height="120" />
+        <img src="brand/asd-dw-logo.webp" alt="" width="132" height="120" />
         <span class="sx-intro__name">AMSIDEL</span>
         <span class="sx-intro__sub">DOORS &amp; WINDOWS</span>
       </div>
@@ -32,6 +32,10 @@
       (pointercancel)="onPointerCancel()"
       (pointerleave)="onPointerLeave()"
     ></div>
+
+    @if (noGl()) {
+      <img class="sx-hero__flat" [src]="views[current()].lead.img" [alt]="views[current()].lead.name + ', ' + views[current()].cat.name" />
+    }
 
     <button type="button" class="sx-auto" [attr.aria-pressed]="autoplay()" (click)="toggleAutoplay()">
       <span class="sx-auto__ring" aria-hidden="true">
@@ -116,7 +120,7 @@
         <nav class="sx-models" [attr.aria-label]="v.cat.short + ' designs'">
           @for (p of v.products; track p.slug) {
             <a class="sx-model" [routerLink]="['/product', p.slug]">
-              <img [src]="p.thumb" [alt]="p.name + ' — ' + v.cat.short" loading="lazy" width="44" height="56" />
+              <img [src]="p.icon" [alt]="p.name + ' — ' + v.cat.short" loading="lazy" width="44" height="56" />
               <span><strong>{{ p.name }}</strong><small>{{ p.code }}</small></span>
             </a>
           }

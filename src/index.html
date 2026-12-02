@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&family=Archivo+Black&family=DM+Mono:wght@400;500&display=swap">
-  <link rel="preload" as="image" href="brand/asd-dw-logo.webp">
+  <link rel="preload" as="image" href="brand/asd-dw-logo-sm.webp">
   <!-- Page loader: inline so it shows before the app downloads; App hides it (see app.ts). -->
   <style>
     #app-loader {
@@ -135,11 +135,11 @@
     <div class="ldr">
       <span class="ldr__aura"></span>
       <span class="ldr__aura ldr__aura--back"></span>
-      <span class="ldr__disc"><img src="brand/asd-dw-logo.webp" alt="" width="264" height="240"></span>
+      <span class="ldr__disc"><img src="brand/asd-dw-logo-sm.webp" alt="" width="132" height="120"></span>
     </div>
     <p class="ldr__name">AMSIDEL</p>
     <div class="win">
-      <span class="win__room"><img src="brand/asd-dw-logo.webp" alt="" width="264" height="240"></span>
+      <span class="win__room"><img src="brand/asd-dw-logo-sm.webp" alt="" width="132" height="120"></span>
       <span class="win__sash win__sash--l"></span>
       <span class="win__sash win__sash--r"></span>
     </div>
@@ -158,7 +158,7 @@
   <script>setTimeout(function () { var l = document.getElementById('app-loader'); if (l) l.classList.add('is-hidden'); }, 15000);</script>
   <!-- Product-proof stories (public/amsidel-*.js, served as-is, loaded once for the whole SPA).
        amsidel-anim.js is the shared player; each scene file adds one story. They play in turn
-       (termite -> monsoon -> noise -> termite ...) with a 15s pause after each, until the visitor closes it (x).
+       (termite -> monsoon -> noise -> termite ...) with a 15s pause after each (the first one 6s after the page has loaded and gone idle), until the visitor closes it (x).
        Transparent strip, 75% of the screen wide, 100px tall (86px on phones). Phones (<= 560px): bottom-left,
        level with the quote button; 75vw ends before the quote / AMI / WhatsApp column on the right (ami-chat.scss).
        Larger screens: bottom centre, clear of that column.
@@ -170,7 +170,7 @@
       var phone = window.innerWidth <= 560;
       window.AMSIDEL_ANIM = {
         interval: 15000,
-        firstDelay: 3000,
+        firstDelay: 6000,
         order: ['termite', 'monsoon', 'noise'],
         card: false,
         zIndex: 35,

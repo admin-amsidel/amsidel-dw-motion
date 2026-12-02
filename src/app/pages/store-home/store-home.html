@@ -9,12 +9,15 @@
       <img class="about__inset" src="images/gallery/gallery-08.webp" alt="Wood-finish entrance door with glass panel" loading="lazy" width="320" height="320" />
     </div>
     <div class="about__copy">
-      <p class="kicker">About Amsidel</p>
+      <h1 class="kicker">Doors and windows showroom in Kothamangalam</h1>
       <h2>Doors and windows, done properly from measurement to handover</h2>
       <p>
         Amsidel Doors &amp; Windows is the building-products brand of Amsidel Enterprises Private Limited. We bring
         uPVC, aluminium and WPC systems, steel entrance doors and windows, and a full range of interior and bathroom doors, under one
         roof, so homeowners, architects and builders deal with a single team for every opening.
+      </p>
+      <p>
+        Visit our showroom at {{ street }}, {{ town }}, to see the samples, or book a free site visit. We serve {{ areas }}.
       </p>
       <ul class="ticks">
         <li>Seven product ranges, one point of contact</li>
@@ -148,8 +151,8 @@
       <a class="btn btn--outline" routerLink="/projects">See the gallery</a>
     </div>
     <div class="insp">
-      @for (img of inspiration; track img) {
-        <a routerLink="/projects"><img [src]="img" alt="" loading="lazy" width="400" height="400" /></a>
+      @for (img of inspiration; track img.src) {
+        <a routerLink="/projects"><img [src]="img.src" [alt]="img.alt" loading="lazy" width="400" height="400" /></a>
       }
     </div>
   </div>

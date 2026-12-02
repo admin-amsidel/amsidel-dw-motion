@@ -4,6 +4,7 @@
  */
 import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { GALLERY } from '../../data/gallery';
 
 /** Inspiration gallery with a simple keyboard-accessible lightbox. */
 @Component({
@@ -25,8 +26,8 @@ import { RouterLink } from '@angular/router';
       <div class="container">
         <div class="masonry">
           @for (img of images; track img; let i = $index) {
-            <button type="button" class="tile" [attr.aria-label]="'Open image ' + (i + 1)" (click)="open(i)">
-              <img [src]="img" alt="" loading="lazy" />
+            <button type="button" class="tile" [attr.aria-label]="'Enlarge: ' + img.alt" (click)="open(i)">
+              <img [src]="img.src" [alt]="img.alt" loading="lazy" />
             </button>
           }
         </div>
@@ -35,7 +36,7 @@ import { RouterLink } from '@angular/router';
 
     @if (openIndex() !== null) {
       <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" (click)="close()">
-        <img [src]="images[openIndex()!]" alt="" (click)="$event.stopPropagation()" />
+        <img [src]="images[openIndex()!].src" [alt]="images[openIndex()!].alt" (click)="$event.stopPropagation()" />
         <button type="button" class="lb-btn lb-close" aria-label="Close" (click)="close()">×</button>
         <button type="button" class="lb-btn lb-prev" aria-label="Previous image" (click)="step(-1, $event)">‹</button>
         <button type="button" class="lb-btn lb-next" aria-label="Next image" (click)="step(1, $event)">›</button>
@@ -60,10 +61,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class Projects {
-  protected readonly images = Array.from(
-    { length: 15 },
-    (_, i) => `images/gallery/gallery-${String(i + 1).padStart(2, '0')}.webp`,
-  );
+  protected readonly images = GALLERY;
   protected readonly openIndex = signal<number | null>(null);
 
   protected open(i: number): void {

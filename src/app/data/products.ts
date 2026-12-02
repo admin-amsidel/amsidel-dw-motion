@@ -5,6 +5,7 @@
 // The product catalogue. The ranges, products and reference sheets come from catalogue.generated.ts, which
 // tools/import_catalogue.py builds from CATALOGUE/complete-catalogue; this file adds the lookups the pages use.
 import { GENERATED_CATEGORIES, GENERATED_PRODUCTS, GENERATED_REFERENCES } from './catalogue.generated';
+import { EXTRA_PRODUCTS } from './catalogue.extra';
 
 export type CategoryGroup = 'doors-windows' | 'doors';
 
@@ -60,7 +61,8 @@ export interface Section {
 
 export const CATEGORIES: Category[] = GENERATED_CATEGORIES.map((c) => ({ ...c, cover: c.banner }));
 
-export const PRODUCTS: Product[] = GENERATED_PRODUCTS.map((p) => ({ ...p, model: p.code, details: p.details ?? [] }));
+// the catalogue's products, then the ones added on the website only (catalogue.extra.ts)
+export const PRODUCTS: Product[] = [...GENERATED_PRODUCTS, ...EXTRA_PRODUCTS].map((p) => ({ ...p, model: p.code, details: p.details ?? [] }));
 
 /** Colour cards, profile drawings, glass designs and spec sheets: shown on the range pages, not as products. */
 export const REFERENCES: CatalogueItem[] = GENERATED_REFERENCES;

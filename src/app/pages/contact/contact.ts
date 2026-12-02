@@ -2,9 +2,10 @@
  * Copyright (c) 2026 IANEL Technologies. All rights reserved.
  * Designed and developed by IANEL Technologies.
  */
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { SITE, telHref, whatsappHref } from '../../data/site.config';
+import { serviceAreaText, showroomAddress, SITE, telHref, whatsappHref } from '../../data/site.config';
 import { QuoteForm } from '../../shared/quote-form';
 
 @Component({
@@ -34,7 +35,9 @@ import { QuoteForm } from '../../shared/quote-form';
               </span>
               <div>
                 <strong>Email</strong>
-                <span>{{ site.email }}</span>
+                @if (site.email) {
+                  <span>{{ site.email }}</span>
+                }
                 <a [href]="'mailto:' + site.altEmail">{{ site.altEmail }}</a>
               </div>
             </li>
@@ -54,14 +57,16 @@ import { QuoteForm } from '../../shared/quote-form';
                 <div><strong>WhatsApp</strong><a [href]="wa" target="_blank" rel="noopener">Chat with us</a></div>
               </li>
             }
-            @if (site.address) {
-              <li>
-                <span class="ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-                </span>
-                <div><strong>Showroom</strong><span>{{ site.address }}</span></div>
-              </li>
-            }
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+              </span>
+              <div>
+                <strong>Showroom</strong>
+                <span>{{ address }}</span>
+                <a [href]="site.showroom.map" target="_blank" rel="noopener">Get directions · See our reviews on Google</a>
+              </div>
+            </li>
             <li>
               <span class="ic" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
@@ -75,6 +80,21 @@ import { QuoteForm } from '../../shared/quote-form';
               <div><strong>Website</strong><a [href]="'https://' + site.website">{{ site.website }}</a></div>
             </li>
           </ul>
+
+          <div class="visit">
+            <h2>Visit our showroom</h2>
+            <p>
+              See uPVC, aluminium, WPC and steel samples, finishes and hardware at our showroom on {{ site.showroom.street }},
+              {{ site.showroom.town }}. We measure and install across {{ areas }}.
+            </p>
+            <iframe
+              class="map"
+              [src]="mapEmbed"
+              title="Map: Amsidel Doors & Windows showroom, Thankalam, Kothamangalam"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
 
         <div class="form-card">
@@ -96,6 +116,10 @@ import { QuoteForm } from '../../shared/quote-form';
     .cards a:hover { color: var(--brass-dark); }
     .ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--chip); border: 1px solid var(--chip-line); color: var(--chip-gold); }
     .ic svg { width: 22px; height: 22px; }
+    .visit { margin-top: 36px; display: grid; gap: 12px; }
+    .visit h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+    .visit p { margin: 0; color: var(--muted); }
+    .map { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
     .form-card { background: var(--soft); border-radius: 10px; padding: 40px 36px; border: 1px solid var(--line); }
     .form-card > p { color: var(--muted); margin: 10px 0 28px; }
     @media (max-width: 860px) { .contact { grid-template-columns: 1fr; gap: 40px; } }
@@ -104,6 +128,12 @@ import { QuoteForm } from '../../shared/quote-form';
 })
 export class Contact {
   protected readonly site = SITE;
+  protected readonly address = showroomAddress();
+  protected readonly areas = serviceAreaText();
+  /** Google Maps embed at the showroom pin (no API key needed). */
+  protected readonly mapEmbed = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
+    `https://maps.google.com/maps?q=${SITE.showroom.lat},${SITE.showroom.lng}&z=16&output=embed`,
+  );
   protected readonly tel = SITE.phone ? telHref(SITE.phone) : '';
   protected readonly wa = SITE.whatsapp && SITE.whatsappActive ? whatsappHref('Hello Amsidel, I would like a quote.') : '';
 }

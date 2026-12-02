@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "amsidel-web",
   "compatibility_date": "2026-10-06",
-  // a static site only: Cloudflare serves the built Angular app (no Worker code, no backend to keep awake)
+  // a static site only: Cloudflare serves the pre-rendered Angular pages (no Worker code, no backend to keep awake)
   "observability": {
     "enabled": true
   },
@@ -12,6 +12,9 @@
   },
   "assets": {
     "directory": "./dist/amsidel-web/browser",
-    "not_found_handling": "single-page-application"
+    // pages are pre-rendered (one index.html per page); unknown addresses get 404.html with status 404
+    "not_found_handling": "404-page",
+    // /contact serves contact/index.html; /contact/ redirects to /contact (the canonical address)
+    "html_handling": "drop-trailing-slash"
   }
 }

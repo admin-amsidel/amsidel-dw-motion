@@ -3,12 +3,13 @@
  * Designed and developed by IANEL Technologies.
  */
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { CATEGORIES, categoryBySlug, productsIn, referencesIn, sectionsIn } from '../../data/products';
 import { ProductCard } from '../../shared/product-card';
 import { QuoteForm } from '../../shared/quote-form';
 import { ScrollTo } from '../../shared/scroll-to';
+import { SITE } from '../../data/site.config';
+import { breadcrumbLd, describe, Seo } from '../../shared/seo';
 
 @Component({
   selector: 'app-category',
@@ -22,7 +23,7 @@ import { ScrollTo } from '../../shared/scroll-to';
             <li><a routerLink="/products">Products</a></li>
             <li>{{ c.short }}</li>
           </ol>
-          <h1>{{ c.name }}</h1>
+          <h1>{{ c.name }} in {{ town }}</h1>
           <p>{{ c.tagline }}</p>
         </div>
       </section>
@@ -33,6 +34,7 @@ import { ScrollTo } from '../../shared/scroll-to';
             <p class="kicker">Overview</p>
             <h2>Why choose {{ c.short }}?</h2>
             <p class="desc">{{ c.description }}</p>
+            <p class="desc">See {{ c.short }} samples at our showroom in {{ locality }}, or book a free site visit and we'll measure at your site.</p>
             <div class="apps">
               <span class="apps__label">Ideal for</span>
               @for (a of c.applications; track a) { <span class="pill">{{ a }}</span> }
@@ -119,7 +121,7 @@ import { ScrollTo } from '../../shared/scroll-to';
             @for (o of others(); track o.slug) {
               <li>
                 <a [routerLink]="['/category', o.slug]">
-                  <img [src]="o.thumb" alt="" width="64" height="64" loading="lazy" />
+                  <img [src]="o.thumb" [alt]="o.name + ' sample'" width="64" height="64" loading="lazy" />
                   <span>{{ o.name }}</span>
                 </a>
               </li>
@@ -186,6 +188,8 @@ export class CategoryPage {
 
   /** Designs shown per section before its "See all" link. */
   protected readonly perSection = 8;
+  protected readonly town = SITE.showroom.town;
+  protected readonly locality = 'Thankalam, ' + SITE.showroom.town;
 
   protected readonly category = computed(() => categoryBySlug(this.slug()));
   protected readonly products = computed(() => productsIn(this.category()?.slug ?? ''));
@@ -199,7 +203,7 @@ export class CategoryPage {
   }
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(Seo);
     const router = inject(Router);
     effect(() => {
       const c = this.category();
@@ -212,7 +216,18 @@ export class CategoryPage {
         router.navigate(['/category', c.slug], { replaceUrl: true });
         return;
       }
-      title.setTitle(`${c.name} · Amsidel Doors & Windows`);
+      const path = '/category/' + c.slug;
+      seo.update({
+        title: `${c.name} in ${SITE.showroom.town} · Amsidel`,
+        description: describe(
+          `${c.name} in ${SITE.showroom.town}: ${c.tagline.toLowerCase()}.`,
+          c.features.slice(0, 2).join(', '),
+          'Visit our Thankalam showroom or book a free site visit.',
+        ),
+        path,
+        image: c.banner,
+        jsonLd: [breadcrumbLd([['Home', '/'], ['Products', '/products'], [c.name, path]])],
+      });
     });
   }
 }

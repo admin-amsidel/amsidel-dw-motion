@@ -10,7 +10,8 @@ export const SITE = {
   brand: 'Amsidel Doors & Windows',
   website: 'www.amsidel.com',
   // shown as plain text only (no mailto link); email links and buttons use `altEmail`
-  email: 'info@amsidel.com',
+  // empty = not shown anywhere (info@amsidel.com was removed at the owner's request)
+  email: '',
   // second address shown next to `email`, and the one every "email us" link opens
   altEmail: 'amsidelenterprises@gmail.com',
   // Website enquiries (quote form, site-visit form, AMI chat) are emailed straight from the browser through EmailJS
@@ -27,8 +28,31 @@ export const SITE = {
   // Set to true once the WhatsApp Business account is live: also shows WhatsApp links on the
   // contact page and product pages.
   whatsappActive: false,
-  address: '', // showroom / office address
-  hours: 'Mon – Sat · 9:30 AM – 6:30 PM',
+  address: '', // showroom / office address (one line; leave empty to build it from `showroom` below)
+  hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
+  // Search engines (SEO). Keep the name, address and phone EXACTLY as on the Google Business Profile.
+  /** The one address every page is canonical to (https + www, no trailing slash). */
+  url: 'https://www.doors-windows.amsidel.com',
+  showroom: {
+    // TODO: the building number (the "XXX/377 K6" part on the signboard / Business Profile). Shown before `street`.
+    building: '',
+    street: 'Seashell Arcade, Vimalagiri Bypass Road, Thankalam',
+    town: 'Kothamangalam',
+    district: 'Ernakulam',
+    state: 'Kerala',
+    pin: '686691',
+    country: 'IN',
+    lat: 10.0629454,
+    lng: 76.6136189,
+    /** Google Business Profile / Maps link ("Get directions"). */
+    map: 'https://maps.app.goo.gl/oQU1X1roWvxdbLsy7',
+  },
+  /** Opening hours for search engines (24-hour clock); `hours` above is what visitors read. */
+  openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
+  /** Towns we serve, first one is the home town. Add towns only once you actually cover them. */
+  serviceAreas: ['Kothamangalam'],
+  /** Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ'. Empty = no analytics loaded. */
+  ga4: '',
   // Free site-visit booking form (/site-visit). Add towns to `areas` as service expands.
   siteVisit: {
     areas: ['Kothamangalam'],
@@ -51,4 +75,17 @@ export function telHref(phone: string): string {
 
 export function whatsappHref(text = ''): string {
   return `https://wa.me/${SITE.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+}
+
+/** The showroom address on one line, e.g. "Seashell Arcade, Vimalagiri Bypass Road, Thankalam, Kothamangalam, Kerala 686691". */
+export function showroomAddress(): string {
+  if (SITE.address) return SITE.address;
+  const s = SITE.showroom;
+  return [s.building, s.street, s.town, `${s.state} ${s.pin}`].filter(Boolean).join(', ');
+}
+
+/** "Kothamangalam" or "Kothamangalam, Muvattupuzha and nearby areas". */
+export function serviceAreaText(): string {
+  const a: readonly string[] = SITE.serviceAreas;
+  return (a.length > 1 ? a.slice(0, -1).join(', ') + ', ' + a[a.length - 1] : a[0]) + ' and nearby areas';
 }

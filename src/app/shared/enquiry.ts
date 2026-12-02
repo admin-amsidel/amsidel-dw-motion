@@ -3,6 +3,7 @@
  * Designed and developed by IANEL Technologies.
  */
 import { SITE } from '../data/site.config';
+import { track } from './analytics';
 
 /** A website enquiry: the quote form, the site-visit form or the AMI chat. */
 export interface Enquiry {
@@ -92,6 +93,7 @@ export async function sendEnquiry(enquiry: Enquiry): Promise<void> {
     throw new EnquiryError('failed');
   }
   rememberSend(recent);
+  track('generate_lead', { form: enquiry.kind.toLowerCase() });
 }
 
 /** The variables the EmailJS template can use. */

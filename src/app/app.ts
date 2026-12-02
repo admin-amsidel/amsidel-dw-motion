@@ -2,7 +2,9 @@
  * Copyright (c) 2026 IANEL Technologies. All rights reserved.
  * Designed and developed by IANEL Technologies.
  */
-import { Component, inject } from '@angular/core';
+import { Component, DOCUMENT, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { startAnalytics } from './shared/analytics';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterOutlet } from '@angular/router';
 
 /** How long the loader stays up on every page change (and at least this long on first load). */
@@ -18,17 +20,21 @@ const pathOf = (url: string) => url.split(/[?#]/)[0];
 })
 export class App {
   /** The logo loader in index.html: shown while the app starts and on every page change. */
-  private readonly loader = document.getElementById('app-loader');
+  private readonly loader = isPlatformBrowser(inject(PLATFORM_ID)) ? inject(DOCUMENT).getElementById('app-loader') : null;
   private readonly router = inject(Router);
+  private readonly prerendered = !!this.loader?.ownerDocument.querySelector('app-root[ng-server-context]');
   private shownAt = 0; // the loader is visible from page load
   private hideTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    startAnalytics();
     if (!this.loader) return;
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationStart) {
         // links to a section of the page already open (e.g. #quote) don't count as a page change
         if (this.router.navigated && pathOf(e.url) === pathOf(this.router.url)) return;
+        // a pre-rendered page is already on screen: no loader for its first navigation
+        if (!this.router.navigated && this.prerendered) return;
         this.showLoader();
       } else if (e instanceof NavigationEnd || e instanceof NavigationCancel || e instanceof NavigationError) {
         this.hideLoader();

@@ -3,13 +3,13 @@
  * Designed and developed by IANEL Technologies.
  */
 import { Component, computed, effect, HostListener, inject, input, signal } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { categoryBySlug, productBySlug, productsIn } from '../../data/products';
 import { SITE, whatsappHref } from '../../data/site.config';
 import { ProductCard } from '../../shared/product-card';
 import { QuoteForm } from '../../shared/quote-form';
 import { ScrollTo } from '../../shared/scroll-to';
+import { absUrl, breadcrumbLd, describe, Seo } from '../../shared/seo';
 
 @Component({
   selector: 'app-product-detail',
@@ -32,7 +32,7 @@ import { ScrollTo } from '../../shared/scroll-to';
         <div class="container detail__grid">
           <div class="detail__media">
             <button type="button" class="zoom-btn" (click)="zoom.set('fit')" [attr.aria-label]="'Enlarge the photo of ' + p.name">
-              <img [src]="p.image" [alt]="p.name" [width]="p.w" [height]="p.h" fetchpriority="high" />
+              <img [src]="p.image" [alt]="p.name + ' (' + p.code + '), ' + c.name" [width]="p.w" [height]="p.h" fetchpriority="high" />
               <span class="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" /></svg>
                 Tap to zoom
@@ -195,7 +195,7 @@ export class ProductDetail {
   );
 
   constructor() {
-    const title = inject(Title);
+    const seo = inject(Seo);
     const router = inject(Router);
     effect(() => {
       const p = this.product();
@@ -204,7 +204,33 @@ export class ProductDetail {
         return;
       }
       this.zoom.set(null);
-      title.setTitle(`${p.name} (${p.code}) · Amsidel Doors & Windows`);
+      const c = this.category()!;
+      const path = '/product/' + p.slug;
+      const spec = p.details.map(([k, v]) => (k === 'Use' ? v.replace(/.$/, '') : `${k}: ${v}`)).join(', ') || c.tagline;
+      const description = describe(`${p.name} (${p.code}), ${c.short} range.`, spec, `Made to measure and installed by Amsidel, ${SITE.showroom.town}. Free quote.`);
+      seo.update({
+        // long product names drop the brand's second half so the title fits search results (~65 characters)
+        title: `${p.name} (${p.code}) · Amsidel` + (p.name.length + p.code.length > 26 ? '' : ' Doors & Windows'),
+        description,
+        path,
+        image: p.image,
+        type: 'product',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: `${p.name} (${p.code})`,
+            sku: p.code,
+            productID: p.code,
+            image: absUrl(p.image),
+            description,
+            brand: { '@type': 'Brand', name: SITE.brand },
+            category: c.name,
+            url: absUrl(path),
+          },
+          breadcrumbLd([['Home', '/'], ['Products', '/products'], [c.name, '/category/' + c.slug], [p.code, path]]),
+        ],
+      });
     });
   }
 }

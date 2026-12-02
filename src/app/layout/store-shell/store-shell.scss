@@ -626,6 +626,15 @@
   gap: 8px;
 }
 
+// the showroom address runs over two or three lines: keep the pin beside its first line
+.footer__contact .footer__address a {
+  align-items: flex-start;
+
+  .ico {
+    margin-top: 0.3em;
+  }
+}
+
 /* phone / envelope symbols in front of contact details (top bar and footer) */
 .ico {
   flex: none;
@@ -709,6 +718,6 @@
 .footer__bottom .credit {
   flex-basis: 100%;
   text-align: center;
-  opacity: 0.7;
+  opacity: 1;
   font-size: 0.76rem;
 }

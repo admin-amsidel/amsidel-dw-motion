@@ -41,7 +41,7 @@ import { categoryBySlug, Product } from '../data/products';
     }
     .card:hover .card__view, .card:focus-visible .card__view { opacity: 1; transform: translate(-50%, 0); }
     .card__body { display: grid; gap: 2px; padding: 16px 18px 18px; border-top: 1px solid var(--line); }
-    .card__cat { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+    .card__cat { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-dark); font-weight: 600; }
     .card__name { font-family: var(--display); font-size: 1.15rem; color: var(--ink); overflow-wrap: anywhere; }
     .card__meta { font-size: .8rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   `,

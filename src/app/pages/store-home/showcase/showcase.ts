@@ -18,7 +18,9 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { INK, SHOWCASE_VIEWS, ShowcaseView } from '../../../data/showcase';
-import { bezier, clamp, easeInOut, easeOut, InteriorLabel, lerp, restState, Stage, Unit, UnitState } from './stage';
+import { bezier, clamp, easeInOut, easeOut, InteriorLabel, lerp, restState, UnitState } from './motion';
+// three.js (about 115 kB compressed) is loaded only when the 3D scene starts: see start()
+import type { Stage, Unit } from './stage';
 
 const N = SHOWCASE_VIEWS.length;
 /** Half the width of a door in the centre slot, in u (430u tall at about 2:1). Wider units push neighbours out. */
@@ -66,10 +68,10 @@ interface ModuleRig {
 export class Showcase {
   protected readonly views = SHOWCASE_VIEWS;
   protected readonly ink = INK;
-  protected readonly reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  protected readonly reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** Intro plays once per browser session, never under reduced motion. */
-  protected readonly intro = signal(!this.reduced && !readFlag());
+  protected readonly intro = signal(typeof document !== 'undefined' && !this.reduced && !readFlag());
   protected readonly introDone = signal(!this.intro());
   /** Centred range in the hero. */
   protected readonly current = signal(0);
@@ -103,12 +105,20 @@ export class Showcase {
   private last = performance.now();
   private idleFrames = 0;
   private u = 1;
+  private destroyed = false;
 
   constructor() {
     const destroy = inject(DestroyRef);
+    // pre-rendering (no browser): only the markup is needed, the 3D scene starts in the browser
+    if (typeof document === 'undefined') return;
     if (this.intro()) document.documentElement.classList.add('sx-locked');
-    afterNextRender(() => this.start());
+    // the 3D scene starts once the page has loaded and the browser is idle, so the text and links show first
+    afterNextRender(() => {
+      this.prepare();
+      whenIdle(() => this.start());
+    });
     destroy.onDestroy(() => {
+      this.destroyed = true;
       cancelAnimationFrame(this.raf);
       removeEventListener('resize', this.onResize);
       removeEventListener('keydown', this.onKey);
@@ -119,8 +129,23 @@ export class Showcase {
 
   /* ---------- setup ---------- */
 
-  private start(): void {
+  /** The hero's text, sizes and controls: straight away, before the 3D scene. */
+  private prepare(): void {
+    this.setTitle(0, 1, true);
+    addEventListener('resize', this.onResize);
+    addEventListener('keydown', this.onKey);
+    this.onResize();
+    // the title is sized by measuring text; measure again once the display font has actually arrived
+    document.fonts.load('400 100px "Archivo Black"').then(() => this.fitTitle(), () => undefined);
+    if (this.introDone()) this.heroEl().nativeElement.classList.add('is-in');
+  }
+
+  /** The 3D scene: three.js is downloaded here, after the page has loaded. */
+  private async start(): Promise<void> {
+    if (this.destroyed) return;
     try {
+      const { Stage } = await import('./stage');
+      if (this.destroyed) return;
       this.stage = new Stage(this.canvas().nativeElement);
     } catch {
       // no WebGL: the page still works, the boxes show their flat photos (see .no-gl styles)
@@ -154,13 +179,11 @@ export class Showcase {
       this.rigs[i] = { lead, partner, ry: -30, open: 0, pOpen: 0 };
     });
 
-    this.setTitle(0, 1, true);
-    addEventListener('resize', this.onResize);
-    addEventListener('keydown', this.onKey);
     this.onResize();
-    // the title is sized by measuring text; measure again once the display font has actually arrived
-    document.fonts.load('400 100px "Archivo Black"').then(() => this.fitTitle(), () => undefined);
-    if (!this.intro()) this.enterHero();
+    await this.stage.warmUp();
+    if (this.destroyed) return;
+    // the intro (if any) is over: run the entrance now that there are units to show; otherwise finishIntro() does
+    if (this.introDone()) this.enterHero();
     this.raf = requestAnimationFrame(this.frame);
   }
 
@@ -672,6 +695,13 @@ function measureCtx(): CanvasRenderingContext2D {
 function headerHeight(): number {
   const h = document.querySelector('app-store-shell .header');
   return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+}
+
+/** Runs `fn` after the page's load event, when the browser is idle (or within about 1.5 s). */
+function whenIdle(fn: () => void): void {
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => fn(), { timeout: 1500 }) : setTimeout(fn, 200));
+  if (document.readyState === 'complete') go();
+  else addEventListener('load', go, { once: true });
 }
 
 function readFlag(): boolean {

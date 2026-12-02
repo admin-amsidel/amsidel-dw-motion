@@ -46,7 +46,8 @@
 
     <div class="sx-hero__text">
       <p #fade class="sx-eyebrow">{{ rangeLabel(views[current()]) }}</p>
-      <h1 #title class="sx-title disp" aria-live="polite"></h1>
+      <!-- the range name in big letters; the page's H1 is in the about section (store-home.html) -->
+      <p #title class="sx-title disp" aria-live="polite"></p>
       <div #fade class="sx-cta">
         <a class="sx-pill sx-pill--ink" [routerLink]="['/category', views[current()].slug]">Explore {{ views[current()].cat.short }} <span aria-hidden="true">&rarr;</span></a>
         <a class="sx-pill sx-pill--line" routerLink="/site-visit">Free site visit</a>
@@ -104,11 +105,11 @@
         </div>
 
         <a #box class="sx-box" [routerLink]="['/category', v.slug]" [attr.aria-label]="v.lead.name + ', ' + v.cat.name">
-          <img class="sx-flat" [src]="v.lead.img" alt="" loading="lazy" />
+          <img class="sx-flat" [src]="v.lead.img" [alt]="v.lead.name + ', ' + v.cat.name" loading="lazy" />
         </a>
         @if (v.partner) {
           <a #box2 class="sx-box2" [routerLink]="['/category', v.slug]" [attr.aria-label]="v.partner.name + ', ' + v.cat.name">
-            <img class="sx-flat" [src]="v.partner.img" alt="" loading="lazy" />
+            <img class="sx-flat" [src]="v.partner.img" [alt]="v.partner.name + ', ' + v.cat.name" loading="lazy" />
           </a>
         }
 

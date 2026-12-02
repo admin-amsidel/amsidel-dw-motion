@@ -7,7 +7,9 @@
       @if (site.phone) {
         <a [href]="tel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.phone }}</a>
       }
-      <span class="contact-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.email }}</span>
+      @if (site.email) {
+        <span class="contact-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.email }}</span>
+      }
       <a class="topbar__alt" [href]="'mailto:' + site.altEmail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.altEmail }}</a>
       <span class="topbar__hours">{{ site.hours }}</span>
     </span>
@@ -47,7 +49,7 @@
               <p class="mega__head">Doors &amp; Windows</p>
               @for (c of systems; track c.slug) {
                 <a [routerLink]="['/category', c.slug]">
-                  <img [src]="c.thumb" alt="" width="44" height="44" loading="lazy" />
+                  <img [src]="c.thumb" [alt]="c.name + ' sample'" width="44" height="44" loading="lazy" />
                   <span>{{ c.name }}<small>{{ c.tagline }}</small></span>
                 </a>
               }
@@ -56,7 +58,7 @@
               <p class="mega__head">Doors</p>
               @for (c of doors; track c.slug) {
                 <a [routerLink]="['/category', c.slug]">
-                  <img [src]="c.thumb" alt="" width="44" height="44" loading="lazy" />
+                  <img [src]="c.thumb" [alt]="c.name + ' sample'" width="44" height="44" loading="lazy" />
                   <span>{{ c.name }}<small>{{ c.tagline }}</small></span>
                 </a>
               }
@@ -167,16 +169,19 @@
     <div>
       <h3>Get in touch</h3>
       <ul class="footer__contact">
-        @if (site.address) {
-          <li>{{ site.address }}</li>
-        }
+        <li class="footer__address">
+          <a [href]="site.showroom.map" target="_blank" rel="noopener" title="Get directions on Google Maps"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg><span>{{ brand }}, {{ address }}</span></a>
+        </li>
         @if (site.phone) {
           <li><a [href]="tel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.phone }}</a></li>
         }
-        <li><span class="contact-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.email }}</span></li>
+        @if (site.email) {
+          <li><span class="contact-text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>{{ site.email }}</span></li>
+        }
         <li><a [href]="'mailto:' + site.altEmail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg><span>{{ altEmailUser }}<wbr />&#64;{{ altEmailDomain }}</span></a></li>
         <li><a [href]="'https://' + site.website">{{ site.website }}</a></li>
         <li>{{ site.hours }}</li>
+        <li>Serving {{ areas }}</li>
       </ul>
     </div>
   </div>

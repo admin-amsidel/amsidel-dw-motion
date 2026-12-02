@@ -2,12 +2,13 @@
  * Copyright (c) 2026 IANEL Technologies. All rights reserved.
  * Designed and developed by IANEL Technologies.
  */
-import { Component, DestroyRef, effect, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, effect, ElementRef, HostListener, inject, PLATFORM_ID, signal, viewChild } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { CATEGORIES } from '../../data/products';
-import { SITE, telHref } from '../../data/site.config';
+import { serviceAreaText, showroomAddress, SITE, telHref } from '../../data/site.config';
 import { SITES } from '../../data/sites';
 import { AmiChat } from '../../shared/ami-chat/ami-chat';
 import { ScrollTo } from '../../shared/scroll-to';
@@ -24,6 +25,9 @@ import { CREDITS } from '../../shared/credits';
 })
 export class StoreShell {
   protected readonly site = SITE;
+  protected readonly brand = SITE.brand;
+  protected readonly address = showroomAddress();
+  protected readonly areas = serviceAreaText();
   /** The email split at the @, so a narrow footer column can wrap it there instead of mid-word. */
   protected readonly altEmailUser = SITE.altEmail.split('@')[0];
   protected readonly altEmailDomain = SITE.altEmail.slice(SITE.altEmail.indexOf('@') + 1);
@@ -49,13 +53,15 @@ export class StoreShell {
 
   constructor() {
     this.news.load();
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
     // keep the page from scrolling behind the open mobile drawer
     effect(() => {
-      document.body.style.overflow = this.drawerOpen() ? 'hidden' : '';
+      const open = this.drawerOpen();
+      if (browser) document.body.style.overflow = open ? 'hidden' : '';
     });
     // leaving the store with the drawer open (e.g. the back gesture to the group page) destroys this shell before
     // the effect can run again, which left the next page unable to scroll; always release the lock here
-    inject(DestroyRef).onDestroy(() => (document.body.style.overflow = ''));
+    inject(DestroyRef).onDestroy(() => browser && (document.body.style.overflow = ''));
     inject(Router)
       .events.pipe(
         filter((e) => e instanceof NavigationEnd),

@@ -5,6 +5,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CATEGORIES, PRODUCTS } from '../../data/products';
+import { serviceAreaText, SITE } from '../../data/site.config';
+import { GALLERY } from '../../data/gallery';
 import { ProductCard } from '../../shared/product-card';
 import { Showcase } from './showcase/showcase';
 
@@ -15,6 +17,9 @@ import { Showcase } from './showcase/showcase';
   styleUrl: './store-home.scss',
 })
 export class StoreHome {
+  protected readonly street = SITE.showroom.street;
+  protected readonly town = SITE.showroom.town;
+  protected readonly areas = serviceAreaText();
   protected readonly tabs = [
     { slug: 'all', label: 'All' },
     ...CATEGORIES.slice(0, 6).map((c) => ({ slug: c.slug, label: c.short })),
@@ -43,5 +48,5 @@ export class StoreHome {
     { n: '04', title: 'Install', text: 'Fitted, sealed and tested by our team, with a walkthrough before we hand over.' },
   ];
 
-  protected readonly inspiration = [1, 3, 4, 5, 10, 11].map((n) => `images/gallery/gallery-${String(n).padStart(2, '0')}.webp`);
+  protected readonly inspiration = [1, 3, 4, 5, 10, 11].map((n) => GALLERY[n - 1]);
 }

@@ -34,6 +34,12 @@
 }
 
 .about__copy {
+  // the page's H1, styled as the small kicker above the heading
+  h1.kicker {
+    font-family: var(--body);
+    line-height: 1.5;
+  }
+
   h2 {
     margin-bottom: 18px;
   }

@@ -97,7 +97,7 @@ export const GENERATED_CATEGORIES: CatalogueCategory[] = [
       "Window openings"
     ],
     "banner": "images/banners/steel.webp",
-    "thumb": "images/catalogue/steel/st-001-sm.webp"
+    "thumb": "images/catalogue/steel/st-201-sm.webp"
   },
   {
     "slug": "membrane",
@@ -1024,11 +1024,410 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
+  "slug": "wp-211",
+  "code": "WP-211",
+  "name": "3-Shutter Grid Window with Centre Top Light",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-211.webp",
+  "thumb": "images/catalogue/wpc/wp-211-sm.webp",
+  "w": 1100,
+  "h": 1028,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-212",
+  "code": "WP-212",
+  "name": "3-Shutter Grid Window with Centre Top Light · Variant",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-212.webp",
+  "thumb": "images/catalogue/wpc/wp-212-sm.webp",
+  "w": 1100,
+  "h": 1068,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-213",
+  "code": "WP-213",
+  "name": "3-Shutter Grid Window with Top Lights",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-213.webp",
+  "thumb": "images/catalogue/wpc/wp-213-sm.webp",
+  "w": 1100,
+  "h": 1072,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-214",
+  "code": "WP-214",
+  "name": "3-Shutter Slim-Grid Window",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-214.webp",
+  "thumb": "images/catalogue/wpc/wp-214-sm.webp",
+  "w": 1100,
+  "h": 1072,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-215",
+  "code": "WP-215",
+  "name": "3-Shutter Window with Top & Bottom Grilles",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-215.webp",
+  "thumb": "images/catalogue/wpc/wp-215-sm.webp",
+  "w": 1100,
+  "h": 1068,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-216",
+  "code": "WP-216",
+  "name": "3-Shutter Wide Grid Window",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-216.webp",
+  "thumb": "images/catalogue/wpc/wp-216-sm.webp",
+  "w": 1100,
+  "h": 829,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-217",
+  "code": "WP-217",
+  "name": "3-Shutter Grid Window with Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-217.webp",
+  "thumb": "images/catalogue/wpc/wp-217-sm.webp",
+  "w": 1079,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-218",
+  "code": "WP-218",
+  "name": "3-Shutter Window with Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-218.webp",
+  "thumb": "images/catalogue/wpc/wp-218-sm.webp",
+  "w": 1079,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-219",
+  "code": "WP-219",
+  "name": "3-Shutter Window with Centre Light & Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-219.webp",
+  "thumb": "images/catalogue/wpc/wp-219-sm.webp",
+  "w": 1075,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-220",
+  "code": "WP-220",
+  "name": "2-Shutter Grid Window with Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-220.webp",
+  "thumb": "images/catalogue/wpc/wp-220-sm.webp",
+  "w": 800,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-221",
+  "code": "WP-221",
+  "name": "3-Shutter Window with Top Grille & Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-221.webp",
+  "thumb": "images/catalogue/wpc/wp-221-sm.webp",
+  "w": 1083,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-222",
+  "code": "WP-222",
+  "name": "3-Shutter Compact Window with Top Grille & Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-222.webp",
+  "thumb": "images/catalogue/wpc/wp-222-sm.webp",
+  "w": 962,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-223",
+  "code": "WP-223",
+  "name": "3-Shutter Compact Grid Window with Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-223.webp",
+  "thumb": "images/catalogue/wpc/wp-223-sm.webp",
+  "w": 945,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-224",
+  "code": "WP-224",
+  "name": "3-Shutter Window with Centre Light & Louvres · Compact",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-224.webp",
+  "thumb": "images/catalogue/wpc/wp-224-sm.webp",
+  "w": 969,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-225",
+  "code": "WP-225",
+  "name": "3-Shutter Window with Centre Light & Bottom Grille",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-225.webp",
+  "thumb": "images/catalogue/wpc/wp-225-sm.webp",
+  "w": 985,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-226",
+  "code": "WP-226",
+  "name": "3-Shutter Window with Top & Bottom Grilles · Compact",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-226.webp",
+  "thumb": "images/catalogue/wpc/wp-226-sm.webp",
+  "w": 1007,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-227",
+  "code": "WP-227",
+  "name": "3-Shutter Slim-Grid Window · Compact",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-227.webp",
+  "thumb": "images/catalogue/wpc/wp-227-sm.webp",
+  "w": 1024,
+  "h": 1100,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-228",
+  "code": "WP-228",
+  "name": "Casement Ventilator with Louvres",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-228.webp",
+  "thumb": "images/catalogue/wpc/wp-228-sm.webp",
+  "w": 1100,
+  "h": 972,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
+  "slug": "wp-229",
+  "code": "WP-229",
+  "name": "Top-Hung Window",
+  "category": "wpc",
+  "sub": "WPC windows · wood finish",
+  "image": "images/catalogue/wpc/wp-229.webp",
+  "thumb": "images/catalogue/wpc/wp-229-sm.webp",
+  "w": 1100,
+  "h": 825,
+  "details": [
+   [
+    "Colour",
+    "Wood finish"
+   ],
+   [
+    "Material",
+    "WPC"
+   ]
+  ]
+ },
+ {
   "slug": "wp-201",
   "code": "WP-201",
-  "name": "WPC Window 01",
+  "name": "2-Shutter Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-201.webp",
   "thumb": "images/catalogue/wpc/wp-201-sm.webp",
   "w": 1062,
@@ -1043,9 +1442,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-202",
   "code": "WP-202",
-  "name": "WPC Window 02",
+  "name": "Bay Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-202.webp",
   "thumb": "images/catalogue/wpc/wp-202-sm.webp",
   "w": 1199,
@@ -1060,9 +1459,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-203",
   "code": "WP-203",
-  "name": "WPC Window 03",
+  "name": "Louvre Window with Top Shutters",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-203.webp",
   "thumb": "images/catalogue/wpc/wp-203-sm.webp",
   "w": 1024,
@@ -1077,9 +1476,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-204",
   "code": "WP-204",
-  "name": "WPC Window 04",
+  "name": "3-Shutter Wide Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-204.webp",
   "thumb": "images/catalogue/wpc/wp-204-sm.webp",
   "w": 1672,
@@ -1094,9 +1493,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-205",
   "code": "WP-205",
-  "name": "WPC Window 05",
+  "name": "Single Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-205.webp",
   "thumb": "images/catalogue/wpc/wp-205-sm.webp",
   "w": 808,
@@ -1111,9 +1510,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-206",
   "code": "WP-206",
-  "name": "WPC Window 06",
+  "name": "3-Shutter Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-206.webp",
   "thumb": "images/catalogue/wpc/wp-206-sm.webp",
   "w": 1254,
@@ -1128,9 +1527,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-207",
   "code": "WP-207",
-  "name": "WPC Window 07",
+  "name": "2-Shutter Wide Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-207.webp",
   "thumb": "images/catalogue/wpc/wp-207-sm.webp",
   "w": 1402,
@@ -1145,9 +1544,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-208",
   "code": "WP-208",
-  "name": "WPC Window 08",
+  "name": "Louvre Window with Centre Top Light",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-208.webp",
   "thumb": "images/catalogue/wpc/wp-208-sm.webp",
   "w": 1370,
@@ -1162,9 +1561,9 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
  {
   "slug": "wp-209",
   "code": "WP-209",
-  "name": "WPC Window 09",
+  "name": "4-Shutter Louvre Window",
   "category": "wpc",
-  "sub": "WPC windows",
+  "sub": "WPC louvre windows",
   "image": "images/catalogue/wpc/wp-209.webp",
   "thumb": "images/catalogue/wpc/wp-209-sm.webp",
   "w": 1036,
@@ -1236,6 +1635,111 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
    [
     "Density",
     "950 kg/m³"
+   ]
+  ]
+ },
+ {
+  "slug": "st-201",
+  "code": "ST-201",
+  "name": "Imported Steel Door 01",
+  "category": "steel",
+  "sub": "Imported steel doors",
+  "image": "images/catalogue/steel/st-201.webp",
+  "thumb": "images/catalogue/steel/st-201-sm.webp",
+  "w": 538,
+  "h": 1100,
+  "details": [
+   [
+    "Type",
+    "Imported designer steel door"
+   ],
+   [
+    "Features",
+    "High security · fire & weather resistant"
+   ]
+  ]
+ },
+ {
+  "slug": "st-202",
+  "code": "ST-202",
+  "name": "Imported Steel Door 02",
+  "category": "steel",
+  "sub": "Imported steel doors",
+  "image": "images/catalogue/steel/st-202.webp",
+  "thumb": "images/catalogue/steel/st-202-sm.webp",
+  "w": 523,
+  "h": 1100,
+  "details": [
+   [
+    "Type",
+    "Imported designer steel door"
+   ],
+   [
+    "Features",
+    "High security · fire & weather resistant"
+   ]
+  ]
+ },
+ {
+  "slug": "st-203",
+  "code": "ST-203",
+  "name": "Imported Steel Door 03",
+  "category": "steel",
+  "sub": "Imported steel doors",
+  "image": "images/catalogue/steel/st-203.webp",
+  "thumb": "images/catalogue/steel/st-203-sm.webp",
+  "w": 523,
+  "h": 1100,
+  "details": [
+   [
+    "Type",
+    "Imported designer steel door"
+   ],
+   [
+    "Features",
+    "High security · fire & weather resistant"
+   ]
+  ]
+ },
+ {
+  "slug": "st-204",
+  "code": "ST-204",
+  "name": "Imported Steel Door 04",
+  "category": "steel",
+  "sub": "Imported steel doors",
+  "image": "images/catalogue/steel/st-204.webp",
+  "thumb": "images/catalogue/steel/st-204-sm.webp",
+  "w": 519,
+  "h": 1100,
+  "details": [
+   [
+    "Type",
+    "Imported designer steel door"
+   ],
+   [
+    "Features",
+    "High security · fire & weather resistant"
+   ]
+  ]
+ },
+ {
+  "slug": "st-205",
+  "code": "ST-205",
+  "name": "Imported Steel Door 05",
+  "category": "steel",
+  "sub": "Imported steel doors",
+  "image": "images/catalogue/steel/st-205.webp",
+  "thumb": "images/catalogue/steel/st-205-sm.webp",
+  "w": 515,
+  "h": 1100,
+  "details": [
+   [
+    "Type",
+    "Imported designer steel door"
+   ],
+   [
+    "Features",
+    "High security · fire & weather resistant"
    ]
   ]
  },
@@ -5608,229 +6112,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w01",
-  "code": "ST-W01",
-  "name": "4-Shutter Window with Top Lights",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w01.webp",
-  "thumb": "images/catalogue/steel/st-w01-sm.webp",
-  "w": 1254,
-  "h": 1155,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w02",
-  "code": "ST-W02",
-  "name": "3-Shutter Window",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w02.webp",
-  "thumb": "images/catalogue/steel/st-w02-sm.webp",
-  "w": 1252,
-  "h": 1059,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w03",
-  "code": "ST-W03",
-  "name": "2-Shutter Window",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w03.webp",
-  "thumb": "images/catalogue/steel/st-w03-sm.webp",
-  "w": 965,
-  "h": 1100,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w04",
-  "code": "ST-W04",
-  "name": "4-Shutter Window · Vertical Centre Bars, Top & Bottom Panels",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w04.webp",
-  "thumb": "images/catalogue/steel/st-w04-sm.webp",
-  "w": 1100,
-  "h": 904,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w05",
-  "code": "ST-W05",
-  "name": "4-Shutter Window with Bottom Grille Panels",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w05.webp",
-  "thumb": "images/catalogue/steel/st-w05-sm.webp",
-  "w": 1100,
-  "h": 817,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w06",
-  "code": "ST-W06",
-  "name": "Single Shutter with Louvre Panel",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w06.webp",
-  "thumb": "images/catalogue/steel/st-w06-sm.webp",
-  "w": 527,
-  "h": 1100,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w07",
-  "code": "ST-W07",
-  "name": "4-Shutter Window · Vertical Centre Bars, Bottom Panels",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w07.webp",
-  "thumb": "images/catalogue/steel/st-w07-sm.webp",
-  "w": 1100,
-  "h": 886,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w08",
-  "code": "ST-W08",
-  "name": "4-Shutter Window · Vertical Centre Bars, Top Panels",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w08.webp",
-  "thumb": "images/catalogue/steel/st-w08-sm.webp",
-  "w": 1100,
-  "h": 873,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w09",
-  "code": "ST-W09",
-  "name": "4-Shutter Window",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w09.webp",
-  "thumb": "images/catalogue/steel/st-w09-sm.webp",
-  "w": 1100,
-  "h": 828,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w10",
-  "code": "ST-W10",
-  "name": "4-Shutter Window · Wide Bars",
-  "category": "steel",
-  "sub": "Steel windows · charcoal grey",
-  "image": "images/catalogue/steel/st-w10.webp",
-  "thumb": "images/catalogue/steel/st-w10-sm.webp",
-  "w": 1100,
-  "h": 833,
-  "details": [
-   [
-    "Colour",
-    "Charcoal grey"
-   ],
-   [
-    "Material",
-    "Steel"
-   ]
-  ]
- },
- {
-  "slug": "st-w11",
-  "code": "ST-W11",
+  "slug": "st-w31",
+  "code": "ST-W31",
   "name": "3-Shutter Grid Window with Centre Top Light",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w11.webp",
-  "thumb": "images/catalogue/steel/st-w11-sm.webp",
-  "w": 1100,
-  "h": 1028,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w31.webp",
+  "thumb": "images/catalogue/steel/st-w31-sm.webp",
+  "w": 1071,
+  "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5839,19 +6133,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w12",
-  "code": "ST-W12",
+  "slug": "st-w32",
+  "code": "ST-W32",
   "name": "3-Shutter Grid Window with Centre Top Light · Variant",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w12.webp",
-  "thumb": "images/catalogue/steel/st-w12-sm.webp",
-  "w": 1100,
-  "h": 1068,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w32.webp",
+  "thumb": "images/catalogue/steel/st-w32-sm.webp",
+  "w": 1067,
+  "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5860,19 +6154,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w13",
-  "code": "ST-W13",
+  "slug": "st-w33",
+  "code": "ST-W33",
   "name": "3-Shutter Grid Window with Top Lights",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w13.webp",
-  "thumb": "images/catalogue/steel/st-w13-sm.webp",
-  "w": 1100,
-  "h": 1072,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w33.webp",
+  "thumb": "images/catalogue/steel/st-w33-sm.webp",
+  "w": 1039,
+  "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5881,19 +6175,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w14",
-  "code": "ST-W14",
+  "slug": "st-w34",
+  "code": "ST-W34",
   "name": "3-Shutter Slim-Grid Window",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w14.webp",
-  "thumb": "images/catalogue/steel/st-w14-sm.webp",
-  "w": 1100,
-  "h": 1072,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w34.webp",
+  "thumb": "images/catalogue/steel/st-w34-sm.webp",
+  "w": 1010,
+  "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5902,19 +6196,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w15",
-  "code": "ST-W15",
+  "slug": "st-w35",
+  "code": "ST-W35",
   "name": "3-Shutter Window with Top & Bottom Grilles",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w15.webp",
-  "thumb": "images/catalogue/steel/st-w15-sm.webp",
-  "w": 1100,
-  "h": 1068,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w35.webp",
+  "thumb": "images/catalogue/steel/st-w35-sm.webp",
+  "w": 1018,
+  "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5923,19 +6217,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w16",
-  "code": "ST-W16",
+  "slug": "st-w36",
+  "code": "ST-W36",
   "name": "3-Shutter Wide Grid Window",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w16.webp",
-  "thumb": "images/catalogue/steel/st-w16-sm.webp",
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w36.webp",
+  "thumb": "images/catalogue/steel/st-w36-sm.webp",
   "w": 1100,
-  "h": 829,
+  "h": 778,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5944,19 +6238,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w17",
-  "code": "ST-W17",
+  "slug": "st-w37",
+  "code": "ST-W37",
   "name": "3-Shutter Grid Window with Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w17.webp",
-  "thumb": "images/catalogue/steel/st-w17-sm.webp",
-  "w": 1079,
-  "h": 1100,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w37.webp",
+  "thumb": "images/catalogue/steel/st-w37-sm.webp",
+  "w": 1100,
+  "h": 1092,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5965,19 +6259,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w18",
-  "code": "ST-W18",
+  "slug": "st-w38",
+  "code": "ST-W38",
   "name": "3-Shutter Window with Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w18.webp",
-  "thumb": "images/catalogue/steel/st-w18-sm.webp",
-  "w": 1079,
-  "h": 1100,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w38.webp",
+  "thumb": "images/catalogue/steel/st-w38-sm.webp",
+  "w": 1100,
+  "h": 1075,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -5986,19 +6280,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w19",
-  "code": "ST-W19",
+  "slug": "st-w39",
+  "code": "ST-W39",
   "name": "3-Shutter Window with Centre Light & Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w19.webp",
-  "thumb": "images/catalogue/steel/st-w19-sm.webp",
-  "w": 1075,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w39.webp",
+  "thumb": "images/catalogue/steel/st-w39-sm.webp",
+  "w": 1092,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6007,19 +6301,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w20",
-  "code": "ST-W20",
+  "slug": "st-w40",
+  "code": "ST-W40",
   "name": "2-Shutter Grid Window with Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w20.webp",
-  "thumb": "images/catalogue/steel/st-w20-sm.webp",
-  "w": 800,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w40.webp",
+  "thumb": "images/catalogue/steel/st-w40-sm.webp",
+  "w": 764,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6028,19 +6322,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w21",
-  "code": "ST-W21",
+  "slug": "st-w41",
+  "code": "ST-W41",
   "name": "3-Shutter Window with Top Grille & Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w21.webp",
-  "thumb": "images/catalogue/steel/st-w21-sm.webp",
-  "w": 1083,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w41.webp",
+  "thumb": "images/catalogue/steel/st-w41-sm.webp",
+  "w": 1054,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6049,19 +6343,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w22",
-  "code": "ST-W22",
+  "slug": "st-w42",
+  "code": "ST-W42",
   "name": "3-Shutter Compact Window with Top Grille & Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w22.webp",
-  "thumb": "images/catalogue/steel/st-w22-sm.webp",
-  "w": 962,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w42.webp",
+  "thumb": "images/catalogue/steel/st-w42-sm.webp",
+  "w": 1030,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6070,19 +6364,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w23",
-  "code": "ST-W23",
+  "slug": "st-w43",
+  "code": "ST-W43",
   "name": "3-Shutter Compact Grid Window with Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w23.webp",
-  "thumb": "images/catalogue/steel/st-w23-sm.webp",
-  "w": 945,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w43.webp",
+  "thumb": "images/catalogue/steel/st-w43-sm.webp",
+  "w": 1008,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6091,19 +6385,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w24",
-  "code": "ST-W24",
+  "slug": "st-w44",
+  "code": "ST-W44",
   "name": "3-Shutter Window with Centre Light & Louvres · Compact",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w24.webp",
-  "thumb": "images/catalogue/steel/st-w24-sm.webp",
-  "w": 969,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w44.webp",
+  "thumb": "images/catalogue/steel/st-w44-sm.webp",
+  "w": 1035,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6112,19 +6406,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w25",
-  "code": "ST-W25",
+  "slug": "st-w45",
+  "code": "ST-W45",
   "name": "3-Shutter Window with Centre Light & Bottom Grille",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w25.webp",
-  "thumb": "images/catalogue/steel/st-w25-sm.webp",
-  "w": 985,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w45.webp",
+  "thumb": "images/catalogue/steel/st-w45-sm.webp",
+  "w": 1057,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6133,19 +6427,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w26",
-  "code": "ST-W26",
+  "slug": "st-w46",
+  "code": "ST-W46",
   "name": "3-Shutter Window with Top & Bottom Grilles · Compact",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w26.webp",
-  "thumb": "images/catalogue/steel/st-w26-sm.webp",
-  "w": 1007,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w46.webp",
+  "thumb": "images/catalogue/steel/st-w46-sm.webp",
+  "w": 1073,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6154,19 +6448,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w27",
-  "code": "ST-W27",
+  "slug": "st-w47",
+  "code": "ST-W47",
   "name": "3-Shutter Slim-Grid Window · Compact",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w27.webp",
-  "thumb": "images/catalogue/steel/st-w27-sm.webp",
-  "w": 1024,
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w47.webp",
+  "thumb": "images/catalogue/steel/st-w47-sm.webp",
+  "w": 1051,
   "h": 1100,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6175,19 +6469,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w28",
-  "code": "ST-W28",
+  "slug": "st-w48",
+  "code": "ST-W48",
   "name": "Casement Ventilator with Louvres",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w28.webp",
-  "thumb": "images/catalogue/steel/st-w28-sm.webp",
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w48.webp",
+  "thumb": "images/catalogue/steel/st-w48-sm.webp",
   "w": 1100,
-  "h": 972,
+  "h": 901,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",
@@ -6196,19 +6490,19 @@ export const GENERATED_PRODUCTS: CatalogueItem[] = [
   ]
  },
  {
-  "slug": "st-w29",
-  "code": "ST-W29",
+  "slug": "st-w49",
+  "code": "ST-W49",
   "name": "Top-Hung Window",
   "category": "steel",
-  "sub": "Steel windows · wood finish",
-  "image": "images/catalogue/steel/st-w29.webp",
-  "thumb": "images/catalogue/steel/st-w29-sm.webp",
+  "sub": "Steel windows",
+  "image": "images/catalogue/steel/st-w49.webp",
+  "thumb": "images/catalogue/steel/st-w49-sm.webp",
   "w": 1100,
-  "h": 825,
+  "h": 826,
   "details": [
    [
     "Colour",
-    "Wood finish"
+    "Steel grey"
    ],
    [
     "Material",

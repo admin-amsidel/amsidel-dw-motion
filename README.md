@@ -67,9 +67,13 @@ enquiries in ten minutes (`src/app/shared/enquiry.ts`).
 ## Product catalogue
 
 The products come from the catalogue in `D:/02-Personal/Amsidel/amsidel-Brochere/new-combined/complete-catalogue`.
-It currently has 7 ranges (uPVC, aluminium, WPC, steel doors & windows, membrane, skin and FRP), 303 products on
+It currently has 7 ranges (uPVC, aluminium, WPC, steel doors & windows, membrane, skin and FRP), 317 products on
 the website (ABS and steel utility doors are left out) and 6 reference sheets. Every catalogue change is listed in
 `CATALOGUE-CHANGES.md` in that catalogue folder.
+
+**Website-only products** (not in the brochure catalogue) are in `src/app/data/catalogue.extra.ts`, with their images
+in `public/images/catalogue-extra/`. The sync script never touches them. Today: 12 uPVC sliding windows and doors,
+white series (UP-201 to UP-206, UP-301 to UP-306), 329 products in all.
 
 **After catalogue changes, use the sync script.** It deletes the images of removed items, adds new ones, updates
 replaced photos, keeps all other website images (including the website's own cleaned images) and rewrites the data:

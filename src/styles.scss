@@ -179,7 +179,8 @@ h2 {
   font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brass);
+  // the darker brass: the small kicker text needs 4.5:1 contrast on white and the soft grey
+  color: var(--brass-dark);
   font-weight: 600;
   margin: 0 0 10px;
 }
@@ -400,6 +401,12 @@ h2 {
 }
 
 /* Home showcase: no page scrolling while the door-opening intro plays */
+// keep the scrollbar's space while the home intro locks scrolling, so the page doesn't jump sideways when the
+// scrollbar disappears and comes back (counted as layout shift by Lighthouse / Core Web Vitals)
+html {
+  scrollbar-gutter: stable;
+}
+
 html.sx-locked,
 html.sx-locked body {
   overflow: hidden;

@@ -46,10 +46,10 @@ const isPhone = () => window.matchMedia('(max-width: 560px)').matches;
 
 /** Extra words visitors use for a range, on top of its slug and short name. */
 const CATEGORY_WORDS: Record<string, string[]> = {
-  upvc: ['pvc', 'u-pvc', 'ventilator', 'ventilators', 'louver', 'louvre'],
+  upvc: ['pvc', 'u-pvc', 'ventilator', 'ventilators', 'mosquito mesh', 'mesh', 'top fixed'],
   aluminium: ['aluminum', 'alu', 'facade', 'curtain wall', 'partition', 'partitions', 'wardrobe', 'wardrobes'],
-  wpc: ['wood plastic', 'wpc frame', 'wpc frames'],
-  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk', 'steel window', 'steel windows', 'grill window', 'safety bars'],
+  wpc: ['wood plastic', 'wpc frame', 'wpc frames', 'louver', 'louvre', 'louvers', 'louvres'],
+  steel: ['metal door', 'metal doors', 'iron', 'iron door', 'srk', 'steel window', 'steel windows', 'grill window', 'safety bars', 'imported'],
   membrane: ['pvc membrane', 'membrane door', 'carved door'],
   skin: ['moulded', 'molded', 'hdf', 'panel door', 'panel doors', 'primed door'],
   frp: ['fibre', 'fiber', 'fibre door', 'fiber door', 'fibreglass', 'fiberglass'],

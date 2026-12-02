@@ -6,10 +6,11 @@
   <meta name="author" content="IANEL Technologies">
   <meta name="copyright" content="© 2026 IANEL Technologies. All rights reserved.">
   <meta name="generator" content="IANEL Technologies">
-  <title>Amsidel Enterprises Private Limited</title>
+  <title>Doors &amp; Windows Showroom in Kothamangalam · Amsidel</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Amsidel Doors & Windows: uPVC, aluminium and WPC doors and windows, steel doors, plus membrane, laminated, skin, FRP, designer and mahogany doors.">
+  <!-- each page's own title, description, canonical, share tags and structured data are written in at build time (shared/seo.ts) -->
+  <meta name="description" content="Doors and windows showroom in Thankalam, Kothamangalam: uPVC, aluminium, WPC, steel, membrane, skin and FRP, made to measure and installed. Free site visit.">
   <meta name="theme-color" content="#1E1E21">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="brand/icon-192.png">
@@ -150,6 +151,9 @@
     document.getElementById('app-loader').classList.add('is-dw');
   </script>
   <app-root></app-root>
+  <!-- pre-rendered pages arrive with their content: show it at once instead of the loader (the app takes over the
+       same markup, see provideClientHydration in app.config.ts) -->
+  <script>if (document.querySelector('app-root[ng-server-context]')) document.getElementById('app-loader').classList.add('is-hidden');</script>
   <!-- safety net: never leave the loader up if the app fails to start -->
   <script>setTimeout(function () { var l = document.getElementById('app-loader'); if (l) l.classList.add('is-hidden'); }, 15000);</script>
   <!-- Product-proof stories (public/amsidel-*.js, served as-is, loaded once for the whole SPA).

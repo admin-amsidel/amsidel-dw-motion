@@ -9,14 +9,14 @@
 // Cloudflare addresses such as 'https://amsidel-web.<your-account>.workers.dev'.
 const PRODUCTION = {
   /** Amsidel Group: the solar-system landing page (amsidel-group-web). */
-  group: 'https://www.amsidel.com',
+  group: 'https://www.group.amsidel.com/',
   /** Amsidel Doors & Windows: the store (amsidel-web). */
   doorsWindows: 'https://www.doors-windows.amsidel.com',
 };
 
 /** On your own computer: `npm start` in each project (Doors & Windows on 4200, Group on 4201). */
 const LOCAL = {
-  group: 'https://www.amsidel.com',
+  group: 'https://www.group.amsidel.com/',
   doorsWindows: 'https://www.doors-windows.amsidel.com',
 };
 

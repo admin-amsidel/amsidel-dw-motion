@@ -27,36 +27,8 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { ShowcaseUnit } from '../../../data/showcase';
 
-/** Where and how a unit is drawn this frame. Angles in degrees, lengths in CSS px. */
-export interface UnitState {
-  /** Centre on screen. */
-  x: number;
-  y: number;
-  /** Drawn height of the whole unit (frame included). */
-  h: number;
-  rx: number;
-  ry: number;
-  /** Lean, clockwise positive. */
-  rz: number;
-  /** Depth: negative moves away from the camera. */
-  z: number;
-  /** Opacity 0..1. */
-  op: number;
-  /** How far the leaf / sash is open, 0..1. */
-  open: number;
-  /** Contact shadow strength 0..1. */
-  shadow: number;
-}
-
-export const restState = (): UnitState => ({ x: 0, y: 0, h: 0, rx: 0, ry: 0, rz: 0, z: 0, op: 0, open: 0, shadow: 1 });
-
-/** Text drawn on the inside face of a unit (the "interior" side people see when it turns around). */
-export interface InteriorLabel {
-  range: string;
-  model: string;
-  rows: [string, string][];
-  points: string[];
-}
+import { clamp, easeInOut, InteriorLabel, restState, UnitState } from './motion';
+export type { InteriorLabel, UnitState } from './motion';
 
 const DEG = Math.PI / 180;
 const FRAME_D = 0.07; // frame depth, in unit widths
@@ -143,6 +115,11 @@ export class Stage {
     this.renderer.render(this.scene, this.camera);
   }
 
+  /** Compiles the shaders in the background (where the browser supports it) instead of during the first frame. */
+  warmUp(): Promise<unknown> {
+    return this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
+  }
+
   dispose(): void {
     for (const u of this.units) u.dispose();
     for (const t of this.textures.values()) {
@@ -181,16 +158,22 @@ export class Stage {
       t.anisotropy = Math.min(8, aniso);
     }
     const pair: TexturePair = { front, back, edge: base.clone(), ready: Promise.resolve() };
+    // The photos are drawn one at a time, each step in its own short task, so the page stays responsive while
+    // the scene fills in (one long task per photo showed up as "total blocking time" in Lighthouse).
     pair.ready = loadImage(def.img).then(
-      async (img) => {
-        const g = fc.getContext('2d')!;
-        g.drawImage(img, 0, 0, W, H);
-        front.needsUpdate = true;
-        pair.edge.copy(sampleEdge(fc, def));
-        await fontsReady();
-        drawInterior(bc, fc, label, pair.edge);
-        back.needsUpdate = true;
-      },
+      (img) =>
+        inTurn(async () => {
+          const g = fc.getContext('2d')!;
+          g.drawImage(img, 0, 0, W, H);
+          front.needsUpdate = true;
+          await nextTask();
+          pair.edge.copy(sampleEdge(fc, def));
+          await fontsReady();
+          await nextTask();
+          drawInterior(bc, fc, label, pair.edge);
+          back.needsUpdate = true;
+          await nextTask();
+        }),
       () => undefined, // keep the plain panel if the image can't load
     );
     this.textures.set(key, pair);
@@ -385,13 +368,25 @@ function canvasOf(w: number, h: number): HTMLCanvasElement {
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => res(img);
-    img.onerror = rej;
-    img.src = src;
-  });
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+  // decode() unpacks the WebP off the main thread, so drawImage() doesn't have to
+  return img.decode().then(() => img);
+}
+
+/** Lets the browser handle input and paint before the next step. */
+function nextTask(): Promise<void> {
+  const s = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  return s?.yield ? s.yield() : new Promise((r) => setTimeout(r, 0));
+}
+
+/** Runs texture work one job at a time, so jobs that are ready together don't pile into one long task. */
+let turn: Promise<unknown> = Promise.resolve();
+function inTurn(job: () => Promise<void>): Promise<void> {
+  const run = turn.then(job, job);
+  turn = run.catch(() => undefined);
+  return run;
 }
 
 let fontsPromise: Promise<unknown> | undefined;
@@ -554,34 +549,4 @@ function makeShadow(): CanvasTexture {
   g.fillStyle = rad;
   g.fillRect(0, 0, 128, 128);
   return new CanvasTexture(c);
-}
-
-/* ---------- maths ---------- */
-
-export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-export const easeInOut = (t: number) => -(Math.cos(Math.PI * clamp(t)) - 1) / 2;
-export const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
-/** cubic-bezier(x1, y1, x2, y2) as a function of t, like CSS. */
-export function bezier(x1: number, y1: number, x2: number, y2: number): (t: number) => number {
-  const cx = 3 * x1,
-    bx = 3 * (x2 - x1) - cx,
-    ax = 1 - cx - bx;
-  const cy = 3 * y1,
-    by = 3 * (y2 - y1) - cy,
-    ay = 1 - cy - by;
-  const sx = (t: number) => ((ax * t + bx) * t + cx) * t;
-  const sy = (t: number) => ((ay * t + by) * t + cy) * t;
-  const dx = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
-  return (x: number) => {
-    x = clamp(x);
-    let t = x;
-    for (let i = 0; i < 6; i++) {
-      const e = sx(t) - x;
-      const d = dx(t);
-      if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break;
-      t -= e / d;
-    }
-    return sy(clamp(t));
-  };
 }
